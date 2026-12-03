@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="TimeCrunch.csproj" />
+  <Project Path="TimeCrunch.Tests/TimeCrunch.Tests.csproj" />
+  <Project Path="TimeCrunch.UiTesting/TimeCrunch.UiTesting.csproj" />
+  <Project Path="TimeCrunch.SystemTests/TimeCrunch.SystemTests.csproj" />
+  <Project Path="TimeCrunch.AcceptanceTests/TimeCrunch.AcceptanceTests.csproj" />
+</Solution>
