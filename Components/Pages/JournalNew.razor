@@ -1,0 +1,64 @@
+@page "/journal/new"
+@attribute [Authorize]
+@inject JournalService JournalSvc
+@inject CurrentUserService CurrentUser
+@inject NavigationManager Navigation
+
+@* REQ017 - the Create Journal screen. *@
+<PageTitle>New Journal Entry | Time Crunch</PageTitle>
+
+<MudText Typo="Typo.h4" HtmlTag="h1" Class="mb-4">New Journal Entry</MudText>
+
+<MudPaper Class="pa-4" Style="max-width: 760px;">
+    <MudStack Spacing="3">
+        @if (!string.IsNullOrEmpty(formError))
+        {
+            <MudAlert Severity="Severity.Error" Dense="true">@formError</MudAlert>
+        }
+
+        <MudTextField @bind-Value="title" Label="Journal Title" Variant="Variant.Outlined" Immediate="true"
+                      Required="true" MaxLength="@JournalService.MaxTitleLength"
+                      Error="@(titleError is not null)" ErrorText="@titleError" />
+
+        <MudTextField @bind-Value="content" Label="Journal Content" Variant="Variant.Outlined" Immediate="true"
+                      Lines="10" MaxLength="@JournalService.MaxContentLength"
+                      HelperText="What went well, what was hard, what you will try next." />
+
+        <MudStack Row="true" Spacing="2">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SaveAsync" Disabled="saving">Save</MudButton>
+            <MudButton Href="journal" Variant="Variant.Text">Cancel</MudButton>
+        </MudStack>
+    </MudStack>
+</MudPaper>
+
+@code {
+    private string title = string.Empty;
+    private string content = string.Empty;
+    private string? titleError;
+    private string? formError;
+    private bool saving;
+
+    private async Task SaveAsync()
+    {
+        titleError = null;
+        formError = null;
+
+        var ownerId = await CurrentUser.GetUserIdAsync();
+        if (ownerId is null) return;
+
+        saving = true;
+        var result = await JournalSvc.CreateAsync(ownerId, title, content);
+        saving = false;
+
+        if (result.Succeeded)
+        {
+            // REQ017 7-8: back to the Journal Dashboard, where the new entry is listed.
+            Navigation.NavigateTo("journal?saved=1");
+            return;
+        }
+
+        // REQ017 5.2-5.3: show the message and stay on this screen with the text kept.
+        if (result.Error?.Contains("Title") == true) titleError = result.Error;
+        else formError = result.Error;
+    }
+}

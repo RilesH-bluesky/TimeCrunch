@@ -1,0 +1,88 @@
+@inject GoalService GoalSvc
+@inject CurrentUserService CurrentUser
+
+@* REQ016 - pick one or more of the user's tasks that are not yet attached to this goal. *@
+<MudDialog>
+    <DialogContent>
+        <MudStack Spacing="1">
+            @if (!string.IsNullOrEmpty(formError))
+            {
+                <MudAlert Severity="Severity.Error" Dense="true">@formError</MudAlert>
+            }
+
+            @if (loading)
+            {
+                <MudProgressLinear Indeterminate="true" aria-label="Loading tasks" />
+            }
+            else if (tasks.Count == 0)
+            {
+                <MudText Typo="Typo.body2">
+                    There are no tasks left to attach. Create a task on the Tasks page first.
+                </MudText>
+            }
+            else
+            {
+                <MudText Typo="Typo.subtitle2">Select the tasks to attach</MudText>
+                @foreach (var task in tasks)
+                {
+                    <MudCheckBox T="bool" Dense="true"
+                                 Label="@($"{task.Name} (due {task.DueDate:MMM d, yyyy}, {task.Status.ToDisplay()})")"
+                                 Value="@selected.Contains(task.Id)"
+                                 ValueChanged="@((bool on) => Toggle(task.Id, on))" />
+                }
+            }
+        </MudStack>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Cancel</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="AttachAsync"
+                   Disabled="@(selected.Count == 0)">Attach</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    private IMudDialogInstance MudDialog { get; set; } = default!;
+
+    [Parameter]
+    public int GoalId { get; set; }
+
+    private string? ownerId;
+    private bool loading = true;
+    private List<TaskItem> tasks = new();
+    private readonly HashSet<int> selected = new();
+    private string? formError;
+
+    protected override async Task OnInitializedAsync()
+    {
+        ownerId = await CurrentUser.GetUserIdAsync();
+        if (ownerId is not null)
+        {
+            tasks = await GoalSvc.GetAttachableTasksAsync(ownerId, GoalId);
+        }
+        loading = false;
+    }
+
+    private void Toggle(int taskId, bool on)
+    {
+        if (on) selected.Add(taskId);
+        else selected.Remove(taskId);
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private async Task AttachAsync()
+    {
+        if (ownerId is null || selected.Count == 0) return;
+        formError = null;
+
+        var result = await GoalSvc.AttachTasksAsync(ownerId, GoalId, selected);
+        if (result.Succeeded)
+        {
+            MudDialog.Close(DialogResult.Ok(selected.Count));
+            return;
+        }
+
+        formError = result.Error;
+    }
+}

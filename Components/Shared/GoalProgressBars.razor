@@ -1,0 +1,33 @@
+@* Progress for one goal. Every goal shows how many of its attached tasks are done; quantitative
+   goals also show current / target. The Goal must have its Tasks loaded. *@
+@if (Goal is not null)
+{
+    var (done, total) = Goal.TaskCompletion();
+    var taskPercent = Goal.TaskCompletionPercent() ?? 0;
+
+    <div>
+        <MudText Typo="Typo.caption">Task progress</MudText>
+        <MudProgressLinear Value="@taskPercent" Color="Color.Primary" Rounded="true" Class="my-1"
+                           aria-label="@($"Task progress: {done} of {total} tasks completed")" />
+        <MudText Typo="Typo.caption">
+            @(total == 0 ? "No tasks attached yet" : $"{done} of {total} tasks completed ({taskPercent:0}%)")
+        </MudText>
+    </div>
+
+    @if (Goal.NumericPercent() is { } numericPercent)
+    {
+        <div class="mt-2">
+            <MudText Typo="Typo.caption">Target progress</MudText>
+            <MudProgressLinear Value="@numericPercent" Color="Color.Secondary" Rounded="true" Class="my-1"
+                               aria-label="@($"Target progress: {numericPercent:0} percent")" />
+            <MudText Typo="Typo.caption">
+                @($"{(Goal.CurrentValue ?? 0):0.##} of {Goal.TargetValue:0.##} ({numericPercent:0}%)")
+            </MudText>
+        </div>
+    }
+}
+
+@code {
+    [Parameter]
+    public Goal? Goal { get; set; }
+}

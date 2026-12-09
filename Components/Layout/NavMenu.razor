@@ -1,0 +1,15 @@
+﻿<MudNavMenu>
+    <MudNavLink Href="" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Dashboard">Overview</MudNavLink>
+    <MudNavLink Href="tasks" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.List">Tasks</MudNavLink>
+    <MudNavLink Href="goals" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Flag">Goals</MudNavLink>
+    <MudNavLink Href="journal" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Book">Journal</MudNavLink>
+    <MudNavLink Href="analytics" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.BarChart">Analytics</MudNavLink>
+    <MudNavLink Href="profile" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.Person">Profile</MudNavLink>
+</MudNavMenu>
+
+<div class="pa-4">
+    <form method="post" action="account/logout">
+        <AntiforgeryToken />
+        <button type="submit" class="btn w-100 tc-logout">Log out</button>
+    </form>
+</div>

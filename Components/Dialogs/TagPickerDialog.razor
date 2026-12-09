@@ -1,0 +1,126 @@
+@inject TaskService TaskSvc
+@inject TagService TagSvc
+@inject CurrentUserService CurrentUser
+
+@* Tags popup for one task: tick existing tags to add or remove them (REQ011), or create a new
+   tag, which is also attached to the task (REQ010). Changes save immediately. *@
+<MudDialog>
+    <DialogContent>
+        <MudStack Spacing="2">
+            @if (!string.IsNullOrEmpty(formError))
+            {
+                <MudAlert Severity="Severity.Error" Dense="true">@formError</MudAlert>
+            }
+
+            @if (loading)
+            {
+                <MudProgressLinear Indeterminate="true" />
+            }
+            else
+            {
+                <MudText Typo="Typo.subtitle2">Your tags</MudText>
+
+                @if (allTags.Count == 0)
+                {
+                    <MudText Typo="Typo.body2">You have no tags yet. Create your first one below.</MudText>
+                }
+                else
+                {
+                    <div>
+                        @foreach (var tag in allTags)
+                        {
+                            <MudCheckBox T="bool" Dense="true" Label="@tag.Name"
+                                         Value="@selected.Contains(tag.Id)"
+                                         ValueChanged="@((bool on) => ToggleAsync(tag.Id, on))" />
+                        }
+                    </div>
+                }
+
+                <MudDivider Class="my-2" />
+
+                <MudText Typo="Typo.subtitle2">New tag</MudText>
+                <MudTextField @bind-Value="newTagName" Label="Tag name" Variant="Variant.Outlined"
+                              Immediate="true" MaxLength="50"
+                              Error="@(newTagError is not null)" ErrorText="@newTagError" />
+                <div>
+                    <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="CreateTagAsync"
+                               StartIcon="@Icons.Material.Filled.Add">
+                        Create and add
+                    </MudButton>
+                </div>
+            }
+        </MudStack>
+    </DialogContent>
+    <DialogActions>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Done">Done</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    private IMudDialogInstance MudDialog { get; set; } = default!;
+
+    [Parameter]
+    public int TaskId { get; set; }
+
+    private string? ownerId;
+    private bool loading = true;
+    private List<Tag> allTags = new();
+    private HashSet<int> selected = new();
+
+    private string newTagName = string.Empty;
+    private string? newTagError;
+    private string? formError;
+
+    protected override async Task OnInitializedAsync()
+    {
+        ownerId = await CurrentUser.GetUserIdAsync();
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        if (ownerId is null) return;
+
+        var task = await TaskSvc.GetTaskAsync(ownerId, TaskId);
+        if (task is null)
+        {
+            formError = "This task no longer exists.";
+            loading = false;
+            return;
+        }
+
+        allTags = await TagSvc.GetTagsAsync(ownerId);
+        selected = task.Tags.Select(t => t.Id).ToHashSet();
+        loading = false;
+    }
+
+    private async Task ToggleAsync(int tagId, bool on)
+    {
+        if (ownerId is null) return;
+        formError = null;
+
+        var result = await TagSvc.SetTaskTagAsync(ownerId, TaskId, tagId, on);
+        if (!result.Succeeded) formError = result.Error;
+
+        await LoadAsync();
+    }
+
+    private async Task CreateTagAsync()
+    {
+        if (ownerId is null) return;
+        newTagError = null;
+
+        var result = await TagSvc.CreateAsync(ownerId, newTagName, TaskId);
+        if (!result.Succeeded)
+        {
+            newTagError = result.Error; // "Tag Name Missing" / "Tag Name Exists"
+            return;
+        }
+
+        newTagName = string.Empty;
+        await LoadAsync();
+    }
+
+    private void Done() => MudDialog.Close(DialogResult.Ok(true));
+}

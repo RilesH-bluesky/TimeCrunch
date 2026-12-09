@@ -1,0 +1,135 @@
+@page "/analytics"
+@attribute [Authorize]
+@inject AnalyticsService AnalyticsSvc
+@inject CurrentUserService CurrentUser
+@inject NavigationManager Navigation
+@inject ISnackbar Snackbar
+
+@* REQ019 - the Analytics Board; REQ020 - export. *@
+<PageTitle>Analytics | Time Crunch</PageTitle>
+
+<MudButton Href="" Variant="Variant.Text" StartIcon="@Icons.Material.Filled.ArrowBack" Class="mb-2">
+    Back to overview
+</MudButton>
+
+<MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-4 flex-wrap">
+    <MudText Typo="Typo.h4" HtmlTag="h1">Analytics</MudText>
+    <MudStack Row="true" Spacing="2" AlignItems="AlignItems.Center">
+        <label for="period" class="mud-typography mud-typography-body2">Period</label>
+        <select id="period" class="tc-select" @onchange="OnPeriodChangedAsync">
+            @foreach (var days in AnalyticsCalculator.AllowedPeriods)
+            {
+                <option value="@days" selected="@(days == periodDays)">Last @days days</option>
+            }
+        </select>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Download"
+                   OnClick="Export" Disabled="@(summary is null || !summary.HasData)">Export</MudButton>
+    </MudStack>
+</MudStack>
+
+@if (summary is null)
+{
+    @* REQ019 4.2 - informative feedback while the numbers are calculated. *@
+    <MudProgressLinear Indeterminate="true" aria-label="Calculating your analytics" />
+}
+else if (!summary.HasData)
+{
+    @* REQ019 2.2 *@
+    <MudAlert Severity="Severity.Info">No data available yet. Complete tasks to populate your analytics board</MudAlert>
+}
+else
+{
+    <MudGrid Class="mb-4">
+        @Stat("Open tasks", summary.OpenTasks.ToString())
+        @Stat("Overdue open tasks", summary.OverdueOpenTasks.ToString())
+        @Stat($"Completed in the last {summary.PeriodDays} days", summary.CompletedInPeriod.ToString())
+        @Stat("On-time rate", Pct(summary.OnTimeRatePercent))
+        @Stat("Average days to complete", summary.AverageDaysToComplete?.ToString("0.#") ?? "-")
+        @Stat("Completion rate (all time)", Pct(summary.CompletionRatePercent))
+        @Stat("Goals achieved", $"{summary.AchievedGoals} of {summary.TotalGoals}")
+        @Stat($"Journal entries in the last {summary.PeriodDays} days", summary.JournalEntriesInPeriod.ToString())
+    </MudGrid>
+
+    <MudGrid>
+        <MudItem xs="12" md="7">
+            <MudPaper Class="pa-4" Elevation="1">
+                <MudText Typo="Typo.h6" HtmlTag="h2" Class="mb-2">Tasks completed</MudText>
+                @{ var max = Math.Max(1, summary.CompletionsOverTime.Max(b => b.Completed)); }
+                @foreach (var bucket in summary.CompletionsOverTime)
+                {
+                    <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2" Class="mb-1">
+                        <MudText Typo="Typo.caption" Style="width: 120px; flex-shrink: 0;">@bucket.Label</MudText>
+                        <MudProgressLinear Value="@(bucket.Completed * 100.0 / max)" Color="Color.Primary" Rounded="true" Size="Size.Large"
+                                           Style="flex: 1;" aria-label="@($"{bucket.Label}: {bucket.Completed} tasks completed")" />
+                        <MudText Typo="Typo.caption" Style="width: 24px; text-align: right;">@bucket.Completed</MudText>
+                    </MudStack>
+                }
+            </MudPaper>
+        </MudItem>
+
+        <MudItem xs="12" md="5">
+            <MudPaper Class="pa-4 mb-4" Elevation="1">
+                <MudText Typo="Typo.h6" HtmlTag="h2" Class="mb-2">Open tasks by priority</MudText>
+                @{ var open = Math.Max(1, summary.OpenTasks); }
+                @foreach (var pair in summary.OpenTasksByPriority)
+                {
+                    <MudText Typo="Typo.caption">@pair.Key: @pair.Value</MudText>
+                    <MudProgressLinear Value="@(pair.Value * 100.0 / open)" Color="Color.Secondary" Rounded="true" Class="mb-2"
+                                       aria-label="@($"{pair.Key} priority: {pair.Value} open tasks")" />
+                }
+            </MudPaper>
+
+            <MudPaper Class="pa-4" Elevation="1">
+                <MudText Typo="Typo.h6" HtmlTag="h2" Class="mb-2">Goal progress</MudText>
+                <MudText Typo="Typo.caption">Average progress of unfinished goals: @Pct(summary.AverageGoalProgressPercent)</MudText>
+                <MudProgressLinear Value="@(summary.AverageGoalProgressPercent ?? 0)" Color="Color.Success" Rounded="true"
+                                   aria-label="@($"Average goal progress: {Pct(summary.AverageGoalProgressPercent)}")" />
+            </MudPaper>
+        </MudItem>
+    </MudGrid>
+}
+
+@code {
+    private int periodDays = 7;
+    private AnalyticsSummary? summary;
+    private string? ownerId;
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        summary = null;
+        ownerId ??= await CurrentUser.GetUserIdAsync();
+        if (ownerId is null) return;
+
+        summary = await AnalyticsSvc.GetSummaryAsync(ownerId, periodDays);
+    }
+
+    private async Task OnPeriodChangedAsync(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out var days) && AnalyticsCalculator.AllowedPeriods.Contains(days))
+        {
+            periodDays = days;
+            await LoadAsync();
+        }
+    }
+
+    // REQ020 - the export uses the period currently selected on the board. The file comes from a
+    // plain HTTP endpoint (a component cannot send a file download itself); the page stays open.
+    private void Export()
+    {
+        Snackbar.Add("Export successful", Severity.Success);
+        Navigation.NavigateTo($"analytics/export?days={periodDays}", forceLoad: true);
+    }
+
+    private static string Pct(double? value) => value is null ? "-" : $"{value:0.#}%";
+
+    // One summary card: a caption and its value.
+    private RenderFragment Stat(string label, string value) =>
+        @<MudItem xs="6" md="3">
+            <MudPaper Class="pa-3 h-100" Elevation="1">
+                <MudText Typo="Typo.caption">@label</MudText>
+                <MudText Typo="Typo.h5" data-metric="@label">@value</MudText>
+            </MudPaper>
+        </MudItem>;
+}

@@ -1,0 +1,91 @@
+﻿@inherits LayoutComponentBase
+@inject IJSRuntime JS
+
+<MudThemeProvider Theme="AppTheme.Theme" @bind-IsDarkMode="isDarkMode" />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<MudLayout>
+    <MudAppBar Elevation="1">
+        <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start"
+                       OnClick="ToggleDrawer" aria-label="Toggle navigation menu" />
+        <MudText Typo="Typo.h6">Time Crunch</MudText>
+        <MudSpacer />
+        <AuthorizeView>
+            <Authorized>
+                <MudText Typo="Typo.body2" Class="mr-2">@context.User.Identity?.Name</MudText>
+            </Authorized>
+        </AuthorizeView>
+        <MudIconButton Icon="@(isDarkMode ? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)"
+                       Color="Color.Inherit" OnClick="ToggleTheme"
+                       aria-label="@(isDarkMode ? "Switch to light mode" : "Switch to dark mode")" />
+    </MudAppBar>
+
+    <MudDrawer @bind-Open="drawerOpen" Elevation="1">
+        <NavMenu />
+    </MudDrawer>
+
+    <MudMainContent>
+        <MudContainer MaxWidth="MaxWidth.Large" Class="my-6">
+            @Body
+        </MudContainer>
+    </MudMainContent>
+</MudLayout>
+
+@* Testability hook: rendered only once the interactive (SignalR) circuit is running. Pages are
+   prerendered first, so buttons are visible before they respond; automated UI tests wait for
+   this marker instead of sleeping. It has no visual or accessibility effect. *@
+@if (isInteractive)
+{
+    <span data-testid="app-interactive" hidden></span>
+}
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+@code {
+    private const string StorageKey = "tc-theme";
+
+    private bool drawerOpen = true;
+    private bool isDarkMode = true; // dark by default
+    private bool isInteractive;     // true once the circuit is live (see the marker above)
+
+    private void ToggleDrawer() => drawerOpen = !drawerOpen;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+
+        // OnAfterRender only runs in an interactive render, never during prerendering.
+        isInteractive = true;
+        StateHasChanged();
+
+        // Restore the saved choice (browser storage is only reachable after the first render).
+        try
+        {
+            var saved = await JS.InvokeAsync<string?>("localStorage.getItem", StorageKey);
+            if (saved == "light")
+            {
+                isDarkMode = false;
+                StateHasChanged();
+            }
+        }
+        catch (JSException) { }
+        catch (InvalidOperationException) { }
+    }
+
+    private async Task ToggleTheme()
+    {
+        isDarkMode = !isDarkMode;
+        try
+        {
+            await JS.InvokeVoidAsync("localStorage.setItem", StorageKey, isDarkMode ? "dark" : "light");
+        }
+        catch (JSException) { }
+        catch (InvalidOperationException) { }
+    }
+}

@@ -1,0 +1,23 @@
+@inherits LayoutComponentBase
+
+@* Plain Bootstrap layout for the login and create-account pages. These render statically
+   (no interactive circuit) because signing in has to write the auth cookie, so they use a
+   fixed dark look that matches the app's default dark theme. *@
+<div class="auth-shell" data-bs-theme="dark">
+    <div class="container" style="max-width: 480px;">
+        <div class="text-center mb-4">
+            <span class="h2">Time Crunch</span>
+        </div>
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                @Body
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>

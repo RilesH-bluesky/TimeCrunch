@@ -1,0 +1,131 @@
+@page "/goals"
+@attribute [Authorize]
+@using TimeCrunch.Components.Dialogs
+@inject GoalService GoalSvc
+@inject CurrentUserService CurrentUser
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+
+<PageTitle>Goals | Time Crunch</PageTitle>
+
+<MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-2">
+    <MudText Typo="Typo.h4" HtmlTag="h1">Goals</MudText>
+    <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add"
+               OnClick="CreateGoalAsync">Create Goal</MudButton>
+</MudStack>
+
+<MudText Typo="Typo.body2" Class="mb-4">
+    Unfinished goals come first, soonest due date first. Open a goal to attach tasks to it.
+</MudText>
+
+@if (loading)
+{
+    <MudProgressLinear Indeterminate="true" aria-label="Loading goals" />
+}
+else if (goals.Count == 0)
+{
+    <MudPaper Class="pa-6 text-center" Elevation="1">
+        <MudText>You have no goals yet. Select Create Goal to add your first one.</MudText>
+    </MudPaper>
+}
+else
+{
+    <MudGrid>
+        @foreach (var goal in goals)
+        {
+            <MudItem xs="12" md="6">
+                <MudPaper Class="pa-4 h-100" Elevation="1">
+                    <MudStack Spacing="2">
+                        <MudStack Row="true" AlignItems="AlignItems.Start" Justify="Justify.SpaceBetween">
+                            <MudLink Href="@($"goals/{goal.Id}")" Typo="Typo.h6">@goal.Name</MudLink>
+                            <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="Size.Small"
+                                           aria-label="@($"Edit {goal.Name}")"
+                                           OnClick="@(() => EditGoalAsync(goal))" />
+                        </MudStack>
+
+                        <MudStack Row="true" Spacing="2" AlignItems="AlignItems.Center" Class="flex-wrap">
+                            <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined">@goal.Type.ToDisplay()</MudChip>
+
+                            @* REQ015 - status. A native <select>, like the task rows. *@
+                            <select class="tc-select" style="@StatusStyle(goal.Status)"
+                                    aria-label="@($"Status for {goal.Name}")"
+                                    @onchange="@(e => ChangeStatusAsync(goal, e))">
+                                @foreach (var s in Enum.GetValues<GoalStatus>())
+                                {
+                                    <option value="@s" selected="@(goal.Status == s)">@s.ToDisplay()</option>
+                                }
+                            </select>
+
+                            @if (goal.DueDate is { } due)
+                            {
+                                <MudText Typo="Typo.body2">Due @due.ToString("MMM d, yyyy")</MudText>
+                            }
+                        </MudStack>
+
+                        @if (!string.IsNullOrWhiteSpace(goal.Description))
+                        {
+                            <MudText Typo="Typo.body2">@goal.Description</MudText>
+                        }
+
+                        <GoalProgressBars Goal="goal" />
+                    </MudStack>
+                </MudPaper>
+            </MudItem>
+        }
+    </MudGrid>
+}
+
+@code {
+    private string? ownerId;
+    private bool loading = true;
+    private List<Goal> goals = new();
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        ownerId ??= await CurrentUser.GetUserIdAsync();
+        if (ownerId is null) return;
+
+        goals = await GoalSvc.GetGoalsAsync(ownerId);
+        loading = false;
+    }
+
+    private Task CreateGoalAsync() => ShowGoalDialogAsync(null, "Create Goal");
+
+    private Task EditGoalAsync(Goal goal) => ShowGoalDialogAsync(goal.Id, "Edit Goal");
+
+    private async Task ShowGoalDialogAsync(int? goalId, string title)
+    {
+        var parameters = new DialogParameters<GoalEditDialog> { { d => d.GoalId, goalId } };
+        var options = new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true };
+
+        var dialog = await DialogService.ShowAsync<GoalEditDialog>(title, parameters, options);
+        var result = await dialog.Result;
+
+        if (result is { Canceled: false })
+        {
+            Snackbar.Add(goalId is null ? "Goal created" : "Goal updated", Severity.Success);
+        }
+        await LoadAsync();
+    }
+
+    private async Task ChangeStatusAsync(Goal goal, ChangeEventArgs e)
+    {
+        if (ownerId is null || !Enum.TryParse<GoalStatus>(e.Value?.ToString(), out var status)) return;
+        if (goal.Status == status) return;
+
+        var result = await GoalSvc.SetStatusAsync(ownerId, goal.Id, status);
+        Snackbar.Add(result.Succeeded ? $"Status changed to {status.ToDisplay()}" : result.Error ?? "Something went wrong.",
+                     result.Succeeded ? Severity.Success : Severity.Error);
+        await LoadAsync(); // REQ015: the dashboard refreshes, including after a failure
+    }
+
+    private static string? StatusStyle(GoalStatus status) => status switch
+    {
+        GoalStatus.InProgress => "border-color: var(--mud-palette-info);",
+        GoalStatus.Achieved => "border-color: var(--mud-palette-success);",
+        GoalStatus.OnHold => "border-color: var(--mud-palette-warning);",
+        _ => null
+    };
+}

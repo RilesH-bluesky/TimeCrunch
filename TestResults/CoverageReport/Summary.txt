@@ -1,0 +1,35 @@
+Summary
+  Generated on: 12/2/2026 - 8:59:26 PM
+  Coverage date: 12/2/2026 - 6:35:05 PM
+  Parser: Cobertura
+  Assemblies: 1
+  Classes: 13
+  Files: 12
+  Line coverage: 93.7%
+  Covered lines: 180
+  Uncovered lines: 12
+  Coverable lines: 192
+  Total lines: 858
+  Branch coverage: 93.7% (60 of 64)
+  Covered branches: 60
+  Total branches: 64
+  Method coverage: 96.4% (27 of 28)
+  Full method coverage: 96.4% (27 of 28)
+  Covered methods: 27
+  Fully covered methods: 27
+  Total methods: 28
+
+TimeCrunch                                    93.7%
+  TimeCrunch.Models.EnumExtensions             100%
+  TimeCrunch.Models.Goal                       100%
+  TimeCrunch.Services.AnalyticsCalculator      100%
+  TimeCrunch.Services.AnalyticsService         100%
+  TimeCrunch.Services.AnalyticsSummary         100%
+  TimeCrunch.Services.CurrentUserService       100%
+  TimeCrunch.Services.GoalService              100%
+  TimeCrunch.Services.IdentityConfiguration      0%
+  TimeCrunch.Services.JournalService           100%
+  TimeCrunch.Services.ServiceResult            100%
+  TimeCrunch.Services.TagService               100%
+  TimeCrunch.Services.TaskPrioritizer          100%
+  TimeCrunch.Services.TaskService              100%

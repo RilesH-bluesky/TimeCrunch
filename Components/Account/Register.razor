@@ -1,0 +1,118 @@
+@page "/register"
+@layout AuthLayout
+@attribute [ExcludeFromInteractiveRouting]
+@inject UserManager<ApplicationUser> UserManager
+@inject SignInManager<ApplicationUser> SignInManager
+@inject NavigationManager Navigation
+
+<PageTitle>Create Account | Time Crunch</PageTitle>
+
+<h1 class="h4 mb-3">Create Account</h1>
+
+<EditForm Model="Input" method="post" OnValidSubmit="RegisterUser" FormName="register">
+    <DataAnnotationsValidator />
+
+    @foreach (var message in ErrorsFor(string.Empty))
+    {
+        <div class="alert alert-danger" role="alert">@message</div>
+    }
+
+    <div class="mb-3">
+        <label for="username" class="form-label">Username</label>
+        <InputText id="username" @bind-Value="Input.Username" class="form-control" autocomplete="username" aria-required="true" aria-describedby="username-help" />
+        <div id="username-help" class="form-text">3-30 characters: letters, numbers and - . _ @@ +</div>
+        <ValidationMessage For="() => Input.Username" class="text-danger" />
+        @foreach (var message in ErrorsFor(nameof(Input.Username)))
+        {
+            <div class="text-danger">@message</div>
+        }
+    </div>
+
+    <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <InputText id="email" type="email" @bind-Value="Input.Email" class="form-control" autocomplete="email" aria-required="true" />
+        <ValidationMessage For="() => Input.Email" class="text-danger" />
+        @foreach (var message in ErrorsFor(nameof(Input.Email)))
+        {
+            <div class="text-danger">@message</div>
+        }
+    </div>
+
+    <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <InputText id="password" type="password" @bind-Value="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" />
+        <ValidationMessage For="() => Input.Password" class="text-danger" />
+        @foreach (var message in ErrorsFor(nameof(Input.Password)))
+        {
+            <div class="text-danger">@message</div>
+        }
+    </div>
+
+    <div class="mb-3">
+        <label for="confirm" class="form-label">Confirm Password</label>
+        <InputText id="confirm" type="password" @bind-Value="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" />
+        <ValidationMessage For="() => Input.ConfirmPassword" class="text-danger" />
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary flex-fill">Create</button>
+        <a href="login" class="btn btn-outline-secondary flex-fill">Cancel</a>
+    </div>
+</EditForm>
+
+@code {
+    private readonly List<(string Field, string Message)> serverErrors = new();
+
+    [SupplyParameterFromForm]
+    private RegisterModel Input { get; set; } = new();
+
+    private IEnumerable<string> ErrorsFor(string field) =>
+        serverErrors.Where(e => e.Field == field).Select(e => e.Message);
+
+    private async Task RegisterUser()
+    {
+        serverErrors.Clear();
+
+        var user = new ApplicationUser { UserName = Input.Username, Email = Input.Email };
+        var result = await UserManager.CreateAsync(user, Input.Password);
+
+        if (!result.Succeeded)
+        {
+            // Show each Identity error next to the field it belongs to (REQ001 guards).
+            foreach (var error in result.Errors)
+            {
+                var field = error.Code switch
+                {
+                    "DuplicateUserName" or "InvalidUserName" => nameof(Input.Username),
+                    "DuplicateEmail" or "InvalidEmail" => nameof(Input.Email),
+                    var code when code.StartsWith("Password") => nameof(Input.Password),
+                    _ => string.Empty
+                };
+                serverErrors.Add((field, error.Description));
+            }
+            return;
+        }
+
+        await UserManager.AddToRoleAsync(user, AppRoles.User);
+        await SignInManager.SignInAsync(user, isPersistent: false);
+        Navigation.NavigateTo("/", forceLoad: true);
+    }
+
+    private sealed class RegisterModel
+    {
+        [Required(ErrorMessage = "Username is required.")]
+        [StringLength(30, MinimumLength = 3, ErrorMessage = "Username must be 3-30 characters.")]
+        public string Username { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Email is required.")]
+        [EmailAddress(ErrorMessage = "Please enter a valid email address.")]
+        public string Email { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Password is required.")]
+        public string Password { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Please confirm your password.")]
+        [Compare(nameof(Password), ErrorMessage = "Passwords do not match.")]
+        public string ConfirmPassword { get; set; } = string.Empty;
+    }
+}

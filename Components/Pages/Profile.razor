@@ -1,0 +1,68 @@
+@page "/profile"
+@attribute [Authorize]
+@inject AuthenticationStateProvider AuthStateProvider
+@inject UserManager<ApplicationUser> UserManager
+
+<PageTitle>Profile | Time Crunch</PageTitle>
+
+<MudText Typo="Typo.h4" HtmlTag="h1" Class="mb-4">Profile</MudText>
+
+@if (!string.IsNullOrEmpty(successMessage))
+{
+    <MudAlert Severity="Severity.Success" Class="mb-4">@successMessage</MudAlert>
+}
+
+@if (user is null)
+{
+    <MudProgressCircular Indeterminate="true" aria-label="Loading profile" />
+}
+else
+{
+    <MudPaper Class="pa-4" Style="max-width: 560px;">
+        <MudStack Spacing="3">
+            <div>
+                <MudText Typo="Typo.caption">Username</MudText>
+                <MudText>@user.UserName</MudText>
+            </div>
+            <div>
+                <MudText Typo="Typo.caption">Email</MudText>
+                <MudText>@user.Email</MudText>
+            </div>
+            <div>
+                <MudText Typo="Typo.caption">Password</MudText>
+                <MudText>••••••••</MudText>
+            </div>
+            <div>
+                <MudButton Href="profile/edit" Variant="Variant.Filled" Color="Color.Primary">Edit Profile</MudButton>
+            </div>
+        </MudStack>
+    </MudPaper>
+}
+
+@code {
+    private ApplicationUser? user;
+    private string? successMessage;
+
+    // Set by the edit page after a successful change (see /account/refresh).
+    [SupplyParameterFromQuery(Name = "updated")]
+    private string? Updated { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        var state = await AuthStateProvider.GetAuthenticationStateAsync();
+        var id = UserManager.GetUserId(state.User);
+
+        // Untracked: the edit page attaches its own copy within the same circuit.
+        user = id is null
+            ? null
+            : await UserManager.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Id == id);
+
+        successMessage = Updated switch
+        {
+            "username" => "Username successfully updated",
+            "email" => "Email successfully updated",
+            "password" => "Password successfully updated",
+            _ => null
+        };
+    }
+}

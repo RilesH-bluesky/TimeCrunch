@@ -1,0 +1,56 @@
+@page "/journal/{Id:int}"
+@attribute [Authorize]
+@inject JournalService JournalSvc
+@inject CurrentUserService CurrentUser
+@inject NavigationManager Navigation
+
+@* REQ018 - the Journal View screen: title, date and content of one entry. *@
+<PageTitle>@(entry?.Title ?? "Journal entry") | Time Crunch</PageTitle>
+
+<MudButton Href="journal" Variant="Variant.Text" StartIcon="@Icons.Material.Filled.ArrowBack" Class="mb-2">
+    Back
+</MudButton>
+
+@if (entry is null)
+{
+    <MudProgressLinear Indeterminate="true" aria-label="Loading journal entry" />
+}
+else
+{
+    <MudText Typo="Typo.h4" HtmlTag="h1">@entry.Title</MudText>
+    <MudText Typo="Typo.subtitle2" Class="mb-4">Written @entry.CreatedUtc.ToLocalTime().ToString("dddd, MMM d, yyyy 'at' h:mm tt")</MudText>
+
+    <MudPaper Class="pa-4" Style="max-width: 760px;">
+        @if (string.IsNullOrWhiteSpace(entry.Content))
+        {
+            <MudText Typo="Typo.body2"><em>This entry has no content.</em></MudText>
+        }
+        else
+        {
+            <MudText Style="white-space: pre-wrap;" data-testid="journal-content">@entry.Content</MudText>
+        }
+    </MudPaper>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private JournalEntry? entry;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        entry = null;
+        var ownerId = await CurrentUser.GetUserIdAsync();
+        var found = ownerId is null ? null : await JournalSvc.GetEntryAsync(ownerId, Id);
+
+        if (found is null)
+        {
+            // REQ018 2.1-2.3: entry not found (or not the user's) - back to the refreshed list with a message.
+            Navigation.NavigateTo("journal?error=notfound", replace: true);
+            return;
+        }
+
+        entry = found;
+    }
+}

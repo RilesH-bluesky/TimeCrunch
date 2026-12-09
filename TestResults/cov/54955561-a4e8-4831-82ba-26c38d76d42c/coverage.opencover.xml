@@ -1,0 +1,654 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CoverageSession>
+  <Summary numSequencePoints="192" visitedSequencePoints="180" numBranchPoints="64" visitedBranchPoints="60" sequenceCoverage="93.75" branchCoverage="93.75" maxCyclomaticComplexity="79" minCyclomaticComplexity="79" visitedClasses="12" numClasses="13" visitedMethods="27" numMethods="28" />
+  <Modules>
+    <Module hash="9D190FEE-E476-46E2-A23C-F87D9AC27AAC">
+      <ModulePath>TimeCrunch.dll</ModulePath>
+      <ModuleTime>2026-12-02T11:35:05</ModuleTime>
+      <ModuleName>TimeCrunch</ModuleName>
+      <Files>
+        <File uid="1" fullPath="C:\Users\tryme\Downloads\TimeCrunch\TimeCrunch\Services\AnalyticsCalculator.cs" />
+        <File uid="2" fullPath="C:\Users\tryme\Downloads\TimeCrunch\TimeCrunch\Services\AnalyticsService.cs" />
+        <File uid="3" fullPath="C:\Users\tryme\Downloads\TimeCrunch\TimeCrunch\Services\CurrentUserService.cs" />
+        <File uid="4" fullPath="C:\Users\tryme\Downloads\TimeCrunch\TimeCrunch\Services\GoalService.cs" />
+        <File uid="5" fullPath="C:\Users\tryme\Downloads\TimeCrunch\TimeCrunch\Services\IdentityConfiguration.cs" />
+        <File uid="6" fullPath="C:\Users\tryme\Downloads\TimeCrunch\TimeCrunch\Services\JournalService.cs" />
+        <File uid="7" fullPath="C:\Users\tryme\Downloads\TimeCrunch\TimeCrunch\Services\ServiceResult.cs" />
+        <File uid="8" fullPath="C:\Users\tryme\Downloads\TimeCrunch\TimeCrunch\Services\TagService.cs" />
+        <File uid="9" fullPath="C:\Users\tryme\Downloads\TimeCrunch\TimeCrunch\Services\TaskPrioritizer.cs" />
+        <File uid="10" fullPath="C:\Users\tryme\Downloads\TimeCrunch\TimeCrunch\Services\TaskService.cs" />
+        <File uid="11" fullPath="C:\Users\tryme\Downloads\TimeCrunch\TimeCrunch\Models\EnumExtensions.cs" />
+        <File uid="12" fullPath="C:\Users\tryme\Downloads\TimeCrunch\TimeCrunch\Models\Goal.cs" />
+      </Files>
+      <Classes>
+        <Class>
+          <Summary numSequencePoints="1" visitedSequencePoints="1" numBranchPoints="4" visitedBranchPoints="2" sequenceCoverage="100" branchCoverage="50" maxCyclomaticComplexity="4" minCyclomaticComplexity="4" visitedClasses="1" numClasses="1" visitedMethods="1" numMethods="1" />
+          <FullName>TimeCrunch.Services.AnalyticsSummary</FullName>
+          <Methods>
+            <Method cyclomaticComplexity="4" nPathComplexity="4" sequenceCoverage="100" branchCoverage="50" isConstructor="False" isGetter="True" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="1" visitedSequencePoints="1" numBranchPoints="4" visitedBranchPoints="2" sequenceCoverage="100" branchCoverage="50" maxCyclomaticComplexity="4" minCyclomaticComplexity="4" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>System.Boolean TimeCrunch.Services.AnalyticsSummary::get_HasData()</Name>
+              <FileRef uid="1" />
+              <SequencePoints>
+                <SequencePoint vc="4" uspid="38" ordinal="0" sl="38" sc="1" el="38" ec="2" bec="4" bev="2" fileid="1" />
+              </SequencePoints>
+              <BranchPoints>
+                <BranchPoint vc="4" uspid="38" ordinal="0" path="0" offset="7" offsetend="9" sl="38" fileid="1" />
+                <BranchPoint vc="4" uspid="38" ordinal="2" path="0" offset="16" offsetend="18" sl="38" fileid="1" />
+                <BranchPoint vc="0" uspid="38" ordinal="1" path="1" offset="7" offsetend="29" sl="38" fileid="1" />
+                <BranchPoint vc="0" uspid="38" ordinal="3" path="1" offset="16" offsetend="29" sl="38" fileid="1" />
+              </BranchPoints>
+              <MethodPoint vc="1" uspid="0" p8:type="SequencePoint" ordinal="0" offset="0" sc="0" sl="38" ec="1" el="38" bec="0" bev="0" fileid="1" xmlns:p8="xsi" />
+            </Method>
+          </Methods>
+        </Class>
+        <Class>
+          <Summary numSequencePoints="109" visitedSequencePoints="109" numBranchPoints="32" visitedBranchPoints="30" sequenceCoverage="100" branchCoverage="93.75" maxCyclomaticComplexity="8" minCyclomaticComplexity="1" visitedClasses="1" numClasses="1" visitedMethods="9" numMethods="9" />
+          <FullName>TimeCrunch.Services.AnalyticsCalculator</FullName>
+          <Methods>
+            <Method cyclomaticComplexity="8" nPathComplexity="8" sequenceCoverage="100" branchCoverage="87.5" isConstructor="False" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="52" visitedSequencePoints="52" numBranchPoints="8" visitedBranchPoints="7" sequenceCoverage="100" branchCoverage="87.5" maxCyclomaticComplexity="8" minCyclomaticComplexity="8" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>TimeCrunch.Services.AnalyticsSummary TimeCrunch.Services.AnalyticsCalculator::Calculate(System.Collections.Generic.IReadOnlyCollection`1&lt;TimeCrunch.Models.TaskItem&gt;,System.Collections.Generic.IReadOnlyCollection`1&lt;TimeCrunch.Models.Goal&gt;,System.Collections.Generic.IReadOnlyCollection`1&lt;TimeCrunch.Models.JournalEntry&gt;,System.DateOnly,System.Int32,System.TimeZoneInfo)</Name>
+              <FileRef uid="1" />
+              <SequencePoints>
+                <SequencePoint vc="20" uspid="57" ordinal="0" sl="57" sc="1" el="57" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="20" uspid="58" ordinal="1" sl="58" sc="1" el="58" ec="2" bec="2" bev="2" fileid="1" />
+                <SequencePoint vc="3" uspid="59" ordinal="2" sl="59" sc="1" el="59" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="61" ordinal="3" sl="61" sc="1" el="61" ec="2" bec="2" bev="1" fileid="1" />
+                <SequencePoint vc="17" uspid="62" ordinal="4" sl="62" sc="1" el="62" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="67" ordinal="5" sl="67" sc="1" el="67" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="68" ordinal="6" sl="68" sc="1" el="68" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="70" ordinal="7" sl="70" sc="1" el="70" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="71" ordinal="8" sl="71" sc="1" el="71" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="72" ordinal="9" sl="72" sc="1" el="72" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="73" ordinal="10" sl="73" sc="1" el="73" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="75" ordinal="11" sl="75" sc="1" el="75" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="76" ordinal="12" sl="76" sc="1" el="76" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="77" ordinal="13" sl="77" sc="1" el="77" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="78" ordinal="14" sl="78" sc="1" el="78" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="79" ordinal="15" sl="79" sc="1" el="79" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="80" ordinal="16" sl="80" sc="1" el="80" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="82" ordinal="17" sl="82" sc="1" el="82" ec="2" bec="4" bev="4" fileid="1" />
+                <SequencePoint vc="17" uspid="83" ordinal="18" sl="83" sc="1" el="83" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="84" ordinal="19" sl="84" sc="1" el="84" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="85" ordinal="20" sl="85" sc="1" el="85" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="86" ordinal="21" sl="86" sc="1" el="86" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="87" ordinal="22" sl="87" sc="1" el="87" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="88" ordinal="23" sl="88" sc="1" el="88" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="89" ordinal="24" sl="89" sc="1" el="89" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="90" ordinal="25" sl="90" sc="1" el="90" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="91" ordinal="26" sl="91" sc="1" el="91" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="92" ordinal="27" sl="92" sc="1" el="92" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="93" ordinal="28" sl="93" sc="1" el="93" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="94" ordinal="29" sl="94" sc="1" el="94" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="95" ordinal="30" sl="95" sc="1" el="95" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="96" ordinal="31" sl="96" sc="1" el="96" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="97" ordinal="32" sl="97" sc="1" el="97" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="98" ordinal="33" sl="98" sc="1" el="98" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="99" ordinal="34" sl="99" sc="1" el="99" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="100" ordinal="35" sl="100" sc="1" el="100" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="101" ordinal="36" sl="101" sc="1" el="101" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="102" ordinal="37" sl="102" sc="1" el="102" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="103" ordinal="38" sl="103" sc="1" el="103" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="104" ordinal="39" sl="104" sc="1" el="104" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="105" ordinal="40" sl="105" sc="1" el="105" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="106" ordinal="41" sl="106" sc="1" el="106" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="107" ordinal="42" sl="107" sc="1" el="107" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="108" ordinal="43" sl="108" sc="1" el="108" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="109" ordinal="44" sl="109" sc="1" el="109" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="110" ordinal="45" sl="110" sc="1" el="110" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="111" ordinal="46" sl="111" sc="1" el="111" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="112" ordinal="47" sl="112" sc="1" el="112" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="113" ordinal="48" sl="113" sc="1" el="113" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="114" ordinal="49" sl="114" sc="1" el="114" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="115" ordinal="50" sl="115" sc="1" el="115" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="116" ordinal="51" sl="116" sc="1" el="116" ec="2" bec="0" bev="0" fileid="1" />
+              </SequencePoints>
+              <BranchPoints>
+                <BranchPoint vc="3" uspid="58" ordinal="0" path="0" offset="38" offsetend="40" sl="58" fileid="1" />
+                <BranchPoint vc="17" uspid="58" ordinal="1" path="1" offset="38" offsetend="63" sl="58" fileid="1" />
+                <BranchPoint vc="0" uspid="61" ordinal="2" path="0" offset="67" offsetend="69" sl="61" fileid="1" />
+                <BranchPoint vc="17" uspid="61" ordinal="3" path="1" offset="67" offsetend="75" sl="61" fileid="1" />
+                <BranchPoint vc="11" uspid="82" ordinal="4" path="0" offset="620" offsetend="622" sl="82" fileid="1" />
+                <BranchPoint vc="6" uspid="82" ordinal="5" path="1" offset="620" offsetend="672" sl="82" fileid="1" />
+                <BranchPoint vc="2" uspid="82" ordinal="6" path="0" offset="1005" offsetend="1007" sl="82" fileid="1" />
+                <BranchPoint vc="15" uspid="82" ordinal="7" path="1" offset="1005" offsetend="1027" sl="82" fileid="1" />
+              </BranchPoints>
+              <MethodPoint vc="52" uspid="0" p8:type="SequencePoint" ordinal="0" offset="0" sc="0" sl="57" ec="1" el="116" bec="0" bev="0" fileid="1" xmlns:p8="xsi" />
+            </Method>
+            <Method cyclomaticComplexity="2" nPathComplexity="2" sequenceCoverage="100" branchCoverage="100" isConstructor="False" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="1" visitedSequencePoints="1" numBranchPoints="2" visitedBranchPoints="2" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="2" minCyclomaticComplexity="2" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>System.Nullable`1&lt;System.Double&gt; TimeCrunch.Services.AnalyticsCalculator::GoalPercent(TimeCrunch.Models.Goal)</Name>
+              <FileRef uid="1" />
+              <SequencePoints>
+                <SequencePoint vc="4" uspid="119" ordinal="0" sl="119" sc="1" el="119" ec="2" bec="2" bev="2" fileid="1" />
+              </SequencePoints>
+              <BranchPoints>
+                <BranchPoint vc="3" uspid="119" ordinal="0" path="0" offset="14" offsetend="16" sl="119" fileid="1" />
+                <BranchPoint vc="1" uspid="119" ordinal="1" path="1" offset="14" offsetend="24" sl="119" fileid="1" />
+              </BranchPoints>
+              <MethodPoint vc="1" uspid="0" p8:type="SequencePoint" ordinal="1" offset="1" sc="0" sl="119" ec="1" el="119" bec="0" bev="0" fileid="1" xmlns:p8="xsi" />
+            </Method>
+            <Method cyclomaticComplexity="2" nPathComplexity="2" sequenceCoverage="100" branchCoverage="100" isConstructor="False" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="1" visitedSequencePoints="1" numBranchPoints="2" visitedBranchPoints="2" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="2" minCyclomaticComplexity="2" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>System.Nullable`1&lt;System.Double&gt; TimeCrunch.Services.AnalyticsCalculator::Percent(System.Int32,System.Int32)</Name>
+              <FileRef uid="1" />
+              <SequencePoints>
+                <SequencePoint vc="34" uspid="122" ordinal="0" sl="122" sc="1" el="122" ec="2" bec="2" bev="2" fileid="1" />
+              </SequencePoints>
+              <BranchPoints>
+                <BranchPoint vc="23" uspid="122" ordinal="0" path="0" offset="1" offsetend="3" sl="122" fileid="1" />
+                <BranchPoint vc="11" uspid="122" ordinal="1" path="1" offset="1" offsetend="31" sl="122" fileid="1" />
+              </BranchPoints>
+              <MethodPoint vc="1" uspid="0" p8:type="SequencePoint" ordinal="2" offset="2" sc="0" sl="122" ec="1" el="122" bec="0" bev="0" fileid="1" xmlns:p8="xsi" />
+            </Method>
+            <Method cyclomaticComplexity="8" nPathComplexity="8" sequenceCoverage="100" branchCoverage="100" isConstructor="False" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="15" visitedSequencePoints="15" numBranchPoints="8" visitedBranchPoints="8" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="8" minCyclomaticComplexity="8" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>System.Collections.Generic.List`1&lt;TimeCrunch.Services.CompletionBucket&gt; TimeCrunch.Services.AnalyticsCalculator::Buckets(System.Collections.Generic.IEnumerable`1&lt;System.DateOnly&gt;,System.DateOnly,System.DateOnly,System.Int32)</Name>
+              <FileRef uid="1" />
+              <SequencePoints>
+                <SequencePoint vc="17" uspid="126" ordinal="0" sl="126" sc="1" el="126" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="127" ordinal="1" sl="127" sc="1" el="127" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="128" ordinal="2" sl="128" sc="1" el="128" ec="2" bec="2" bev="2" fileid="1" />
+                <SequencePoint vc="17" uspid="129" ordinal="3" sl="129" sc="1" el="129" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="330" uspid="131" ordinal="4" sl="131" sc="1" el="131" ec="2" bec="2" bev="2" fileid="1" />
+                <SequencePoint vc="148" uspid="132" ordinal="5" sl="132" sc="1" el="132" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="148" uspid="133" ordinal="6" sl="133" sc="1" el="133" ec="2" bec="2" bev="2" fileid="1" />
+                <SequencePoint vc="148" uspid="134" ordinal="7" sl="134" sc="1" el="134" ec="2" bec="2" bev="2" fileid="1" />
+                <SequencePoint vc="148" uspid="135" ordinal="8" sl="135" sc="1" el="135" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="148" uspid="136" ordinal="9" sl="136" sc="1" el="136" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="148" uspid="137" ordinal="10" sl="137" sc="1" el="137" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="148" uspid="138" ordinal="11" sl="138" sc="1" el="138" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="148" uspid="139" ordinal="12" sl="139" sc="1" el="139" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="141" ordinal="13" sl="141" sc="1" el="141" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="142" ordinal="14" sl="142" sc="1" el="142" ec="2" bec="0" bev="0" fileid="1" />
+              </SequencePoints>
+              <BranchPoints>
+                <BranchPoint vc="1" uspid="128" ordinal="0" path="0" offset="11" offsetend="13" sl="128" fileid="1" />
+                <BranchPoint vc="16" uspid="128" ordinal="1" path="1" offset="11" offsetend="16" sl="128" fileid="1" />
+                <BranchPoint vc="148" uspid="131" ordinal="7" path="1" offset="294" offsetend="42" sl="131" fileid="1" />
+                <BranchPoint vc="147" uspid="133" ordinal="2" path="0" offset="86" offsetend="88" sl="133" fileid="1" />
+                <BranchPoint vc="1" uspid="133" ordinal="3" path="1" offset="86" offsetend="110" sl="133" fileid="1" />
+                <BranchPoint vc="13" uspid="134" ordinal="4" path="0" offset="118" offsetend="120" sl="134" fileid="1" />
+                <BranchPoint vc="135" uspid="134" ordinal="5" path="1" offset="118" offsetend="181" sl="134" fileid="1" />
+                <BranchPoint vc="17" uspid="131" ordinal="6" path="0" offset="294" offsetend="299" sl="131" fileid="1" />
+              </BranchPoints>
+              <MethodPoint vc="15" uspid="0" p8:type="SequencePoint" ordinal="3" offset="3" sc="0" sl="126" ec="1" el="142" bec="0" bev="0" fileid="1" xmlns:p8="xsi" />
+            </Method>
+            <Method cyclomaticComplexity="4" nPathComplexity="4" sequenceCoverage="100" branchCoverage="100" isConstructor="False" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="29" visitedSequencePoints="29" numBranchPoints="4" visitedBranchPoints="4" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="4" minCyclomaticComplexity="4" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>System.String TimeCrunch.Services.AnalyticsCalculator::ToCsv(TimeCrunch.Services.AnalyticsSummary)</Name>
+              <FileRef uid="1" />
+              <SequencePoints>
+                <SequencePoint vc="1" uspid="146" ordinal="0" sl="146" sc="1" el="146" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="1" uspid="147" ordinal="1" sl="147" sc="1" el="147" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="1" uspid="148" ordinal="2" sl="148" sc="1" el="148" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="1" uspid="149" ordinal="3" sl="149" sc="1" el="149" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="1" uspid="150" ordinal="4" sl="150" sc="1" el="150" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="1" uspid="151" ordinal="5" sl="151" sc="1" el="151" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="1" uspid="152" ordinal="6" sl="152" sc="1" el="152" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="1" uspid="153" ordinal="7" sl="153" sc="1" el="153" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="1" uspid="154" ordinal="8" sl="154" sc="1" el="154" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="1" uspid="155" ordinal="9" sl="155" sc="1" el="155" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="1" uspid="156" ordinal="10" sl="156" sc="1" el="156" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="1" uspid="157" ordinal="11" sl="157" sc="1" el="157" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="1" uspid="158" ordinal="12" sl="158" sc="1" el="158" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="11" uspid="159" ordinal="13" sl="159" sc="1" el="159" ec="2" bec="2" bev="2" fileid="1" />
+                <SequencePoint vc="4" uspid="160" ordinal="14" sl="160" sc="1" el="160" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="4" uspid="161" ordinal="15" sl="161" sc="1" el="161" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="4" uspid="162" ordinal="16" sl="162" sc="1" el="162" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="1" uspid="163" ordinal="17" sl="163" sc="1" el="163" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="1" uspid="164" ordinal="18" sl="164" sc="1" el="164" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="1" uspid="165" ordinal="19" sl="165" sc="1" el="165" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="1" uspid="166" ordinal="20" sl="166" sc="1" el="166" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="1" uspid="168" ordinal="21" sl="168" sc="1" el="168" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="1" uspid="169" ordinal="22" sl="169" sc="1" el="169" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="17" uspid="170" ordinal="23" sl="170" sc="1" el="170" ec="2" bec="2" bev="2" fileid="1" />
+                <SequencePoint vc="7" uspid="171" ordinal="24" sl="171" sc="1" el="171" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="7" uspid="172" ordinal="25" sl="172" sc="1" el="172" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="7" uspid="173" ordinal="26" sl="173" sc="1" el="173" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="1" uspid="175" ordinal="27" sl="175" sc="1" el="175" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="1" uspid="176" ordinal="28" sl="176" sc="1" el="176" ec="2" bec="0" bev="0" fileid="1" />
+              </SequencePoints>
+              <BranchPoints>
+                <BranchPoint vc="4" uspid="159" ordinal="1" path="1" offset="434" offsetend="374" sl="159" fileid="1" />
+                <BranchPoint vc="1" uspid="159" ordinal="0" path="0" offset="434" offsetend="436" sl="159" fileid="1" />
+                <BranchPoint vc="7" uspid="170" ordinal="3" path="1" offset="699" offsetend="576" sl="170" fileid="1" />
+                <BranchPoint vc="1" uspid="170" ordinal="2" path="0" offset="699" offsetend="701" sl="170" fileid="1" />
+              </BranchPoints>
+              <MethodPoint vc="29" uspid="0" p8:type="SequencePoint" ordinal="4" offset="4" sc="0" sl="146" ec="1" el="176" bec="0" bev="0" fileid="1" xmlns:p8="xsi" />
+            </Method>
+            <Method cyclomaticComplexity="1" nPathComplexity="1" sequenceCoverage="100" branchCoverage="100" isConstructor="False" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="1" visitedSequencePoints="1" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>System.Void TimeCrunch.Services.AnalyticsCalculator::Row(System.Text.StringBuilder,System.String,System.Object)</Name>
+              <FileRef uid="1" />
+              <SequencePoints>
+                <SequencePoint vc="18" uspid="179" ordinal="0" sl="179" sc="1" el="179" ec="2" bec="0" bev="0" fileid="1" />
+              </SequencePoints>
+              <BranchPoints />
+              <MethodPoint vc="1" uspid="0" p8:type="SequencePoint" ordinal="5" offset="5" sc="0" sl="179" ec="1" el="179" bec="0" bev="0" fileid="1" xmlns:p8="xsi" />
+            </Method>
+            <Method cyclomaticComplexity="6" nPathComplexity="6" sequenceCoverage="100" branchCoverage="83.33" isConstructor="False" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="6" visitedSequencePoints="6" numBranchPoints="6" visitedBranchPoints="5" sequenceCoverage="100" branchCoverage="83.33" maxCyclomaticComplexity="6" minCyclomaticComplexity="6" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>System.String TimeCrunch.Services.AnalyticsCalculator::Format(System.Object)</Name>
+              <FileRef uid="1" />
+              <SequencePoints>
+                <SequencePoint vc="18" uspid="181" ordinal="0" sl="181" sc="1" el="181" ec="2" bec="4" bev="4" fileid="1" />
+                <SequencePoint vc="18" uspid="182" ordinal="1" sl="182" sc="1" el="182" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="1" uspid="183" ordinal="2" sl="183" sc="1" el="183" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="3" uspid="184" ordinal="3" sl="184" sc="1" el="184" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="14" uspid="185" ordinal="4" sl="185" sc="1" el="185" ec="2" bec="2" bev="1" fileid="1" />
+                <SequencePoint vc="18" uspid="186" ordinal="5" sl="186" sc="1" el="186" ec="2" bec="0" bev="0" fileid="1" />
+              </SequencePoints>
+              <BranchPoints>
+                <BranchPoint vc="17" uspid="181" ordinal="0" path="0" offset="5" offsetend="7" sl="181" fileid="1" />
+                <BranchPoint vc="3" uspid="181" ordinal="2" path="0" offset="13" offsetend="15" sl="181" fileid="1" />
+                <BranchPoint vc="1" uspid="181" ordinal="1" path="1" offset="5" offsetend="24" sl="181" fileid="1" />
+                <BranchPoint vc="14" uspid="181" ordinal="3" path="1" offset="13" offsetend="54" sl="181" fileid="1" />
+                <BranchPoint vc="0" uspid="185" ordinal="4" path="0" offset="66" offsetend="68" sl="185" fileid="1" />
+                <BranchPoint vc="14" uspid="185" ordinal="5" path="1" offset="66" offsetend="74" sl="185" fileid="1" />
+              </BranchPoints>
+              <MethodPoint vc="6" uspid="0" p8:type="SequencePoint" ordinal="6" offset="6" sc="0" sl="181" ec="1" el="186" bec="0" bev="0" fileid="1" xmlns:p8="xsi" />
+            </Method>
+            <Method cyclomaticComplexity="2" nPathComplexity="2" sequenceCoverage="100" branchCoverage="100" isConstructor="False" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="3" visitedSequencePoints="3" numBranchPoints="2" visitedBranchPoints="2" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="2" minCyclomaticComplexity="2" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>System.String TimeCrunch.Services.AnalyticsCalculator::Escape(System.String)</Name>
+              <FileRef uid="1" />
+              <SequencePoints>
+                <SequencePoint vc="47" uspid="190" ordinal="0" sl="190" sc="1" el="190" ec="2" bec="2" bev="2" fileid="1" />
+                <SequencePoint vc="47" uspid="191" ordinal="1" sl="191" sc="1" el="191" ec="2" bec="0" bev="0" fileid="1" />
+                <SequencePoint vc="47" uspid="192" ordinal="2" sl="192" sc="1" el="192" ec="2" bec="0" bev="0" fileid="1" />
+              </SequencePoints>
+              <BranchPoints>
+                <BranchPoint vc="44" uspid="190" ordinal="0" path="0" offset="24" offsetend="26" sl="190" fileid="1" />
+                <BranchPoint vc="3" uspid="190" ordinal="1" path="1" offset="24" offsetend="29" sl="190" fileid="1" />
+              </BranchPoints>
+              <MethodPoint vc="3" uspid="0" p8:type="SequencePoint" ordinal="7" offset="7" sc="0" sl="190" ec="1" el="192" bec="0" bev="0" fileid="1" xmlns:p8="xsi" />
+            </Method>
+            <Method cyclomaticComplexity="1" nPathComplexity="1" sequenceCoverage="100" branchCoverage="100" isConstructor="True" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="1" visitedSequencePoints="1" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>System.Void TimeCrunch.Services.AnalyticsCalculator::.cctor()</Name>
+              <FileRef uid="1" />
+              <SequencePoints>
+                <SequencePoint vc="1" uspid="45" ordinal="0" sl="45" sc="1" el="45" ec="2" bec="0" bev="0" fileid="1" />
+              </SequencePoints>
+              <BranchPoints />
+              <MethodPoint vc="1" uspid="0" p8:type="SequencePoint" ordinal="8" offset="8" sc="0" sl="45" ec="1" el="45" bec="0" bev="0" fileid="1" xmlns:p8="xsi" />
+            </Method>
+          </Methods>
+        </Class>
+        <Class>
+          <Summary numSequencePoints="4" visitedSequencePoints="4" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" visitedClasses="1" numClasses="1" visitedMethods="1" numMethods="1" />
+          <FullName>TimeCrunch.Services.AnalyticsService</FullName>
+          <Methods>
+            <Method cyclomaticComplexity="1" nPathComplexity="1" sequenceCoverage="100" branchCoverage="100" isConstructor="True" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="4" visitedSequencePoints="4" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>System.Void TimeCrunch.Services.AnalyticsService::.ctor(Microsoft.EntityFrameworkCore.IDbContextFactory`1&lt;TimeCrunch.Data.AppDbContext&gt;,System.TimeProvider)</Name>
+              <FileRef uid="2" />
+              <SequencePoints>
+                <SequencePoint vc="4" uspid="14" ordinal="0" sl="14" sc="1" el="14" ec="2" bec="0" bev="0" fileid="2" />
+                <SequencePoint vc="4" uspid="15" ordinal="1" sl="15" sc="1" el="15" ec="2" bec="0" bev="0" fileid="2" />
+                <SequencePoint vc="4" uspid="16" ordinal="2" sl="16" sc="1" el="16" ec="2" bec="0" bev="0" fileid="2" />
+                <SequencePoint vc="4" uspid="17" ordinal="3" sl="17" sc="1" el="17" ec="2" bec="0" bev="0" fileid="2" />
+              </SequencePoints>
+              <BranchPoints />
+              <MethodPoint vc="4" uspid="0" p8:type="SequencePoint" ordinal="0" offset="0" sc="0" sl="14" ec="1" el="17" bec="0" bev="0" fileid="2" xmlns:p8="xsi" />
+            </Method>
+          </Methods>
+        </Class>
+        <Class>
+          <Summary numSequencePoints="3" visitedSequencePoints="3" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" visitedClasses="1" numClasses="1" visitedMethods="1" numMethods="1" />
+          <FullName>TimeCrunch.Services.CurrentUserService</FullName>
+          <Methods>
+            <Method cyclomaticComplexity="1" nPathComplexity="1" sequenceCoverage="100" branchCoverage="100" isConstructor="True" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="3" visitedSequencePoints="3" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>System.Void TimeCrunch.Services.CurrentUserService::.ctor(Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider)</Name>
+              <FileRef uid="3" />
+              <SequencePoints>
+                <SequencePoint vc="3" uspid="12" ordinal="0" sl="12" sc="1" el="12" ec="2" bec="0" bev="0" fileid="3" />
+                <SequencePoint vc="3" uspid="13" ordinal="1" sl="13" sc="1" el="13" ec="2" bec="0" bev="0" fileid="3" />
+                <SequencePoint vc="3" uspid="14" ordinal="2" sl="14" sc="1" el="14" ec="2" bec="0" bev="0" fileid="3" />
+              </SequencePoints>
+              <BranchPoints />
+              <MethodPoint vc="3" uspid="0" p8:type="SequencePoint" ordinal="0" offset="0" sc="0" sl="12" ec="1" el="14" bec="0" bev="0" fileid="3" xmlns:p8="xsi" />
+            </Method>
+          </Methods>
+        </Class>
+        <Class>
+          <Summary numSequencePoints="15" visitedSequencePoints="15" numBranchPoints="8" visitedBranchPoints="8" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="8" minCyclomaticComplexity="1" visitedClasses="1" numClasses="1" visitedMethods="2" numMethods="2" />
+          <FullName>TimeCrunch.Services.GoalService</FullName>
+          <Methods>
+            <Method cyclomaticComplexity="8" nPathComplexity="8" sequenceCoverage="100" branchCoverage="100" isConstructor="False" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="12" visitedSequencePoints="12" numBranchPoints="8" visitedBranchPoints="8" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="8" minCyclomaticComplexity="8" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>TimeCrunch.Services.ServiceResult TimeCrunch.Services.GoalService::Validate(System.String,TimeCrunch.Models.GoalType,System.Double,System.Double)</Name>
+              <FileRef uid="4" />
+              <SequencePoints>
+                <SequencePoint vc="5" uspid="170" ordinal="0" sl="170" sc="1" el="170" ec="2" bec="0" bev="0" fileid="4" />
+                <SequencePoint vc="5" uspid="171" ordinal="1" sl="171" sc="1" el="171" ec="2" bec="2" bev="2" fileid="4" />
+                <SequencePoint vc="1" uspid="172" ordinal="2" sl="172" sc="1" el="172" ec="2" bec="0" bev="0" fileid="4" />
+                <SequencePoint vc="4" uspid="174" ordinal="3" sl="174" sc="1" el="174" ec="2" bec="2" bev="2" fileid="4" />
+                <SequencePoint vc="4" uspid="175" ordinal="4" sl="175" sc="1" el="175" ec="2" bec="0" bev="0" fileid="4" />
+                <SequencePoint vc="4" uspid="176" ordinal="5" sl="176" sc="1" el="176" ec="2" bec="2" bev="2" fileid="4" />
+                <SequencePoint vc="2" uspid="177" ordinal="6" sl="177" sc="1" el="177" ec="2" bec="0" bev="0" fileid="4" />
+                <SequencePoint vc="2" uspid="178" ordinal="7" sl="178" sc="1" el="178" ec="2" bec="2" bev="2" fileid="4" />
+                <SequencePoint vc="1" uspid="179" ordinal="8" sl="179" sc="1" el="179" ec="2" bec="0" bev="0" fileid="4" />
+                <SequencePoint vc="1" uspid="180" ordinal="9" sl="180" sc="1" el="180" ec="2" bec="0" bev="0" fileid="4" />
+                <SequencePoint vc="1" uspid="182" ordinal="10" sl="182" sc="1" el="182" ec="2" bec="0" bev="0" fileid="4" />
+                <SequencePoint vc="5" uspid="183" ordinal="11" sl="183" sc="1" el="183" ec="2" bec="0" bev="0" fileid="4" />
+              </SequencePoints>
+              <BranchPoints>
+                <BranchPoint vc="1" uspid="171" ordinal="0" path="0" offset="9" offsetend="11" sl="171" fileid="4" />
+                <BranchPoint vc="4" uspid="171" ordinal="1" path="1" offset="9" offsetend="24" sl="171" fileid="4" />
+                <BranchPoint vc="4" uspid="174" ordinal="2" path="0" offset="30" offsetend="32" sl="174" fileid="4" />
+                <BranchPoint vc="2" uspid="176" ordinal="4" path="0" offset="50" offsetend="52" sl="176" fileid="4" />
+                <BranchPoint vc="2" uspid="176" ordinal="5" path="1" offset="50" offsetend="65" sl="176" fileid="4" />
+                <BranchPoint vc="1" uspid="178" ordinal="6" path="0" offset="81" offsetend="83" sl="178" fileid="4" />
+                <BranchPoint vc="1" uspid="178" ordinal="7" path="1" offset="81" offsetend="96" sl="178" fileid="4" />
+                <BranchPoint vc="1" uspid="174" ordinal="3" path="1" offset="30" offsetend="97" sl="174" fileid="4" />
+              </BranchPoints>
+              <MethodPoint vc="12" uspid="0" p8:type="SequencePoint" ordinal="0" offset="0" sc="0" sl="170" ec="1" el="183" bec="0" bev="0" fileid="4" xmlns:p8="xsi" />
+            </Method>
+            <Method cyclomaticComplexity="1" nPathComplexity="1" sequenceCoverage="100" branchCoverage="100" isConstructor="True" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="3" visitedSequencePoints="3" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>System.Void TimeCrunch.Services.GoalService::.ctor(Microsoft.EntityFrameworkCore.IDbContextFactory`1&lt;TimeCrunch.Data.AppDbContext&gt;)</Name>
+              <FileRef uid="4" />
+              <SequencePoints>
+                <SequencePoint vc="12" uspid="12" ordinal="0" sl="12" sc="1" el="12" ec="2" bec="0" bev="0" fileid="4" />
+                <SequencePoint vc="12" uspid="13" ordinal="1" sl="13" sc="1" el="13" ec="2" bec="0" bev="0" fileid="4" />
+                <SequencePoint vc="12" uspid="14" ordinal="2" sl="14" sc="1" el="14" ec="2" bec="0" bev="0" fileid="4" />
+              </SequencePoints>
+              <BranchPoints />
+              <MethodPoint vc="3" uspid="0" p8:type="SequencePoint" ordinal="1" offset="1" sc="0" sl="12" ec="1" el="14" bec="0" bev="0" fileid="4" xmlns:p8="xsi" />
+            </Method>
+          </Methods>
+        </Class>
+        <Class>
+          <Summary numSequencePoints="12" visitedSequencePoints="0" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="0" branchCoverage="100" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" visitedClasses="0" numClasses="1" visitedMethods="0" numMethods="1" />
+          <FullName>TimeCrunch.Services.IdentityConfiguration</FullName>
+          <Methods>
+            <Method cyclomaticComplexity="1" nPathComplexity="1" sequenceCoverage="0" branchCoverage="100" isConstructor="False" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="12" visitedSequencePoints="0" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="0" branchCoverage="100" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" visitedClasses="0" numClasses="0" visitedMethods="0" numMethods="1" />
+              <MetadataToken />
+              <Name>Microsoft.AspNetCore.Identity.IdentityBuilder TimeCrunch.Services.IdentityConfiguration::AddTimeCrunchIdentity(Microsoft.Extensions.DependencyInjection.IServiceCollection)</Name>
+              <FileRef uid="5" />
+              <SequencePoints>
+                <SequencePoint vc="0" uspid="11" ordinal="0" sl="11" sc="1" el="11" ec="2" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="0" uspid="12" ordinal="1" sl="12" sc="1" el="12" ec="2" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="0" uspid="13" ordinal="2" sl="13" sc="1" el="13" ec="2" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="0" uspid="14" ordinal="3" sl="14" sc="1" el="14" ec="2" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="0" uspid="15" ordinal="4" sl="15" sc="1" el="15" ec="2" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="0" uspid="16" ordinal="5" sl="16" sc="1" el="16" ec="2" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="0" uspid="17" ordinal="6" sl="17" sc="1" el="17" ec="2" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="0" uspid="18" ordinal="7" sl="18" sc="1" el="18" ec="2" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="0" uspid="19" ordinal="8" sl="19" sc="1" el="19" ec="2" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="0" uspid="20" ordinal="9" sl="20" sc="1" el="20" ec="2" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="0" uspid="21" ordinal="10" sl="21" sc="1" el="21" ec="2" bec="0" bev="0" fileid="5" />
+                <SequencePoint vc="0" uspid="22" ordinal="11" sl="22" sc="1" el="22" ec="2" bec="0" bev="0" fileid="5" />
+              </SequencePoints>
+              <BranchPoints />
+              <MethodPoint vc="0" uspid="0" p8:type="SequencePoint" ordinal="0" offset="0" sc="0" sl="11" ec="1" el="22" bec="0" bev="0" fileid="5" xmlns:p8="xsi" />
+            </Method>
+          </Methods>
+        </Class>
+        <Class>
+          <Summary numSequencePoints="12" visitedSequencePoints="12" numBranchPoints="8" visitedBranchPoints="8" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="8" minCyclomaticComplexity="1" visitedClasses="1" numClasses="1" visitedMethods="2" numMethods="2" />
+          <FullName>TimeCrunch.Services.JournalService</FullName>
+          <Methods>
+            <Method cyclomaticComplexity="8" nPathComplexity="8" sequenceCoverage="100" branchCoverage="100" isConstructor="False" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="9" visitedSequencePoints="9" numBranchPoints="8" visitedBranchPoints="8" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="8" minCyclomaticComplexity="8" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>TimeCrunch.Services.ServiceResult TimeCrunch.Services.JournalService::Validate(System.String,System.String)</Name>
+              <FileRef uid="6" />
+              <SequencePoints>
+                <SequencePoint vc="7" uspid="60" ordinal="0" sl="60" sc="1" el="60" ec="2" bec="0" bev="0" fileid="6" />
+                <SequencePoint vc="7" uspid="61" ordinal="1" sl="61" sc="1" el="61" ec="2" bec="2" bev="2" fileid="6" />
+                <SequencePoint vc="3" uspid="62" ordinal="2" sl="62" sc="1" el="62" ec="2" bec="0" bev="0" fileid="6" />
+                <SequencePoint vc="4" uspid="63" ordinal="3" sl="63" sc="1" el="63" ec="2" bec="2" bev="2" fileid="6" />
+                <SequencePoint vc="1" uspid="64" ordinal="4" sl="64" sc="1" el="64" ec="2" bec="0" bev="0" fileid="6" />
+                <SequencePoint vc="3" uspid="65" ordinal="5" sl="65" sc="1" el="65" ec="2" bec="4" bev="4" fileid="6" />
+                <SequencePoint vc="1" uspid="66" ordinal="6" sl="66" sc="1" el="66" ec="2" bec="0" bev="0" fileid="6" />
+                <SequencePoint vc="2" uspid="67" ordinal="7" sl="67" sc="1" el="67" ec="2" bec="0" bev="0" fileid="6" />
+                <SequencePoint vc="7" uspid="68" ordinal="8" sl="68" sc="1" el="68" ec="2" bec="0" bev="0" fileid="6" />
+              </SequencePoints>
+              <BranchPoints>
+                <BranchPoint vc="3" uspid="61" ordinal="0" path="0" offset="9" offsetend="11" sl="61" fileid="6" />
+                <BranchPoint vc="4" uspid="61" ordinal="1" path="1" offset="9" offsetend="27" sl="61" fileid="6" />
+                <BranchPoint vc="1" uspid="63" ordinal="2" path="0" offset="47" offsetend="49" sl="63" fileid="6" />
+                <BranchPoint vc="3" uspid="63" ordinal="3" path="1" offset="47" offsetend="113" sl="63" fileid="6" />
+                <BranchPoint vc="2" uspid="65" ordinal="4" path="0" offset="114" offsetend="116" sl="65" fileid="6" />
+                <BranchPoint vc="1" uspid="65" ordinal="5" path="1" offset="114" offsetend="136" sl="65" fileid="6" />
+                <BranchPoint vc="1" uspid="65" ordinal="6" path="0" offset="141" offsetend="143" sl="65" fileid="6" />
+                <BranchPoint vc="2" uspid="65" ordinal="7" path="1" offset="141" offsetend="212" sl="65" fileid="6" />
+              </BranchPoints>
+              <MethodPoint vc="9" uspid="0" p8:type="SequencePoint" ordinal="0" offset="0" sc="0" sl="60" ec="1" el="68" bec="0" bev="0" fileid="6" xmlns:p8="xsi" />
+            </Method>
+            <Method cyclomaticComplexity="1" nPathComplexity="1" sequenceCoverage="100" branchCoverage="100" isConstructor="True" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="3" visitedSequencePoints="3" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>System.Void TimeCrunch.Services.JournalService::.ctor(Microsoft.EntityFrameworkCore.IDbContextFactory`1&lt;TimeCrunch.Data.AppDbContext&gt;)</Name>
+              <FileRef uid="6" />
+              <SequencePoints>
+                <SequencePoint vc="9" uspid="17" ordinal="0" sl="17" sc="1" el="17" ec="2" bec="0" bev="0" fileid="6" />
+                <SequencePoint vc="9" uspid="18" ordinal="1" sl="18" sc="1" el="18" ec="2" bec="0" bev="0" fileid="6" />
+                <SequencePoint vc="9" uspid="19" ordinal="2" sl="19" sc="1" el="19" ec="2" bec="0" bev="0" fileid="6" />
+              </SequencePoints>
+              <BranchPoints />
+              <MethodPoint vc="3" uspid="0" p8:type="SequencePoint" ordinal="1" offset="1" sc="0" sl="17" ec="1" el="19" bec="0" bev="0" fileid="6" xmlns:p8="xsi" />
+            </Method>
+          </Methods>
+        </Class>
+        <Class>
+          <Summary numSequencePoints="2" visitedSequencePoints="2" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" visitedClasses="1" numClasses="1" visitedMethods="2" numMethods="2" />
+          <FullName>TimeCrunch.Services.ServiceResult</FullName>
+          <Methods>
+            <Method cyclomaticComplexity="1" nPathComplexity="1" sequenceCoverage="100" branchCoverage="100" isConstructor="False" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="1" visitedSequencePoints="1" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>TimeCrunch.Services.ServiceResult TimeCrunch.Services.ServiceResult::Ok()</Name>
+              <FileRef uid="7" />
+              <SequencePoints>
+                <SequencePoint vc="21" uspid="6" ordinal="0" sl="6" sc="1" el="6" ec="2" bec="0" bev="0" fileid="7" />
+              </SequencePoints>
+              <BranchPoints />
+              <MethodPoint vc="1" uspid="0" p8:type="SequencePoint" ordinal="0" offset="0" sc="0" sl="6" ec="1" el="6" bec="0" bev="0" fileid="7" xmlns:p8="xsi" />
+            </Method>
+            <Method cyclomaticComplexity="1" nPathComplexity="1" sequenceCoverage="100" branchCoverage="100" isConstructor="False" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="1" visitedSequencePoints="1" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>TimeCrunch.Services.ServiceResult TimeCrunch.Services.ServiceResult::Fail(System.String)</Name>
+              <FileRef uid="7" />
+              <SequencePoints>
+                <SequencePoint vc="24" uspid="7" ordinal="0" sl="7" sc="1" el="7" ec="2" bec="0" bev="0" fileid="7" />
+              </SequencePoints>
+              <BranchPoints />
+              <MethodPoint vc="1" uspid="0" p8:type="SequencePoint" ordinal="1" offset="1" sc="0" sl="7" ec="1" el="7" bec="0" bev="0" fileid="7" xmlns:p8="xsi" />
+            </Method>
+          </Methods>
+        </Class>
+        <Class>
+          <Summary numSequencePoints="3" visitedSequencePoints="3" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" visitedClasses="1" numClasses="1" visitedMethods="1" numMethods="1" />
+          <FullName>TimeCrunch.Services.TagService</FullName>
+          <Methods>
+            <Method cyclomaticComplexity="1" nPathComplexity="1" sequenceCoverage="100" branchCoverage="100" isConstructor="True" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="3" visitedSequencePoints="3" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>System.Void TimeCrunch.Services.TagService::.ctor(Microsoft.EntityFrameworkCore.IDbContextFactory`1&lt;TimeCrunch.Data.AppDbContext&gt;)</Name>
+              <FileRef uid="8" />
+              <SequencePoints>
+                <SequencePoint vc="10" uspid="13" ordinal="0" sl="13" sc="1" el="13" ec="2" bec="0" bev="0" fileid="8" />
+                <SequencePoint vc="10" uspid="14" ordinal="1" sl="14" sc="1" el="14" ec="2" bec="0" bev="0" fileid="8" />
+                <SequencePoint vc="10" uspid="15" ordinal="2" sl="15" sc="1" el="15" ec="2" bec="0" bev="0" fileid="8" />
+              </SequencePoints>
+              <BranchPoints />
+              <MethodPoint vc="3" uspid="0" p8:type="SequencePoint" ordinal="0" offset="0" sc="0" sl="13" ec="1" el="15" bec="0" bev="0" fileid="8" xmlns:p8="xsi" />
+            </Method>
+          </Methods>
+        </Class>
+        <Class>
+          <Summary numSequencePoints="12" visitedSequencePoints="12" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" visitedClasses="1" numClasses="1" visitedMethods="2" numMethods="2" />
+          <FullName>TimeCrunch.Services.TaskPrioritizer</FullName>
+          <Methods>
+            <Method cyclomaticComplexity="1" nPathComplexity="1" sequenceCoverage="100" branchCoverage="100" isConstructor="False" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="5" visitedSequencePoints="5" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>System.Collections.Generic.IEnumerable`1&lt;TimeCrunch.Models.TaskItem&gt; TimeCrunch.Services.TaskPrioritizer::Rank(System.Collections.Generic.IEnumerable`1&lt;TimeCrunch.Models.TaskItem&gt;)</Name>
+              <FileRef uid="9" />
+              <SequencePoints>
+                <SequencePoint vc="13" uspid="10" ordinal="0" sl="10" sc="1" el="10" ec="2" bec="0" bev="0" fileid="9" />
+                <SequencePoint vc="13" uspid="11" ordinal="1" sl="11" sc="1" el="11" ec="2" bec="0" bev="0" fileid="9" />
+                <SequencePoint vc="13" uspid="12" ordinal="2" sl="12" sc="1" el="12" ec="2" bec="0" bev="0" fileid="9" />
+                <SequencePoint vc="13" uspid="13" ordinal="3" sl="13" sc="1" el="13" ec="2" bec="0" bev="0" fileid="9" />
+                <SequencePoint vc="13" uspid="14" ordinal="4" sl="14" sc="1" el="14" ec="2" bec="0" bev="0" fileid="9" />
+              </SequencePoints>
+              <BranchPoints />
+              <MethodPoint vc="5" uspid="0" p8:type="SequencePoint" ordinal="0" offset="0" sc="0" sl="10" ec="1" el="14" bec="0" bev="0" fileid="9" xmlns:p8="xsi" />
+            </Method>
+            <Method cyclomaticComplexity="1" nPathComplexity="1" sequenceCoverage="100" branchCoverage="100" isConstructor="False" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="7" visitedSequencePoints="7" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>System.Collections.Generic.List`1&lt;TimeCrunch.Models.TaskItem&gt; TimeCrunch.Services.TaskPrioritizer::RankWithCompletedLast(System.Collections.Generic.IEnumerable`1&lt;TimeCrunch.Models.TaskItem&gt;)</Name>
+              <FileRef uid="9" />
+              <SequencePoints>
+                <SequencePoint vc="6" uspid="18" ordinal="0" sl="18" sc="1" el="18" ec="2" bec="0" bev="0" fileid="9" />
+                <SequencePoint vc="6" uspid="19" ordinal="1" sl="19" sc="1" el="19" ec="2" bec="0" bev="0" fileid="9" />
+                <SequencePoint vc="6" uspid="20" ordinal="2" sl="20" sc="1" el="20" ec="2" bec="0" bev="0" fileid="9" />
+                <SequencePoint vc="6" uspid="21" ordinal="3" sl="21" sc="1" el="21" ec="2" bec="0" bev="0" fileid="9" />
+                <SequencePoint vc="6" uspid="22" ordinal="4" sl="22" sc="1" el="22" ec="2" bec="0" bev="0" fileid="9" />
+                <SequencePoint vc="6" uspid="23" ordinal="5" sl="23" sc="1" el="23" ec="2" bec="0" bev="0" fileid="9" />
+                <SequencePoint vc="6" uspid="24" ordinal="6" sl="24" sc="1" el="24" ec="2" bec="0" bev="0" fileid="9" />
+              </SequencePoints>
+              <BranchPoints />
+              <MethodPoint vc="7" uspid="0" p8:type="SequencePoint" ordinal="1" offset="1" sc="0" sl="18" ec="1" el="24" bec="0" bev="0" fileid="9" xmlns:p8="xsi" />
+            </Method>
+          </Methods>
+        </Class>
+        <Class>
+          <Summary numSequencePoints="10" visitedSequencePoints="10" numBranchPoints="4" visitedBranchPoints="4" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="4" minCyclomaticComplexity="1" visitedClasses="1" numClasses="1" visitedMethods="2" numMethods="2" />
+          <FullName>TimeCrunch.Services.TaskService</FullName>
+          <Methods>
+            <Method cyclomaticComplexity="4" nPathComplexity="4" sequenceCoverage="100" branchCoverage="100" isConstructor="False" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="7" visitedSequencePoints="7" numBranchPoints="4" visitedBranchPoints="4" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="4" minCyclomaticComplexity="4" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>TimeCrunch.Services.ServiceResult TimeCrunch.Services.TaskService::Validate(System.String,System.Nullable`1&lt;System.DateOnly&gt;)</Name>
+              <FileRef uid="10" />
+              <SequencePoints>
+                <SequencePoint vc="5" uspid="146" ordinal="0" sl="146" sc="1" el="146" ec="2" bec="0" bev="0" fileid="10" />
+                <SequencePoint vc="5" uspid="147" ordinal="1" sl="147" sc="1" el="147" ec="2" bec="2" bev="2" fileid="10" />
+                <SequencePoint vc="3" uspid="148" ordinal="2" sl="148" sc="1" el="148" ec="2" bec="0" bev="0" fileid="10" />
+                <SequencePoint vc="2" uspid="149" ordinal="3" sl="149" sc="1" el="149" ec="2" bec="2" bev="2" fileid="10" />
+                <SequencePoint vc="1" uspid="150" ordinal="4" sl="150" sc="1" el="150" ec="2" bec="0" bev="0" fileid="10" />
+                <SequencePoint vc="1" uspid="151" ordinal="5" sl="151" sc="1" el="151" ec="2" bec="0" bev="0" fileid="10" />
+                <SequencePoint vc="5" uspid="152" ordinal="6" sl="152" sc="1" el="152" ec="2" bec="0" bev="0" fileid="10" />
+              </SequencePoints>
+              <BranchPoints>
+                <BranchPoint vc="3" uspid="147" ordinal="0" path="0" offset="9" offsetend="11" sl="147" fileid="10" />
+                <BranchPoint vc="2" uspid="147" ordinal="1" path="1" offset="9" offsetend="24" sl="147" fileid="10" />
+                <BranchPoint vc="1" uspid="149" ordinal="2" path="0" offset="36" offsetend="38" sl="149" fileid="10" />
+                <BranchPoint vc="1" uspid="149" ordinal="3" path="1" offset="36" offsetend="51" sl="149" fileid="10" />
+              </BranchPoints>
+              <MethodPoint vc="7" uspid="0" p8:type="SequencePoint" ordinal="0" offset="0" sc="0" sl="146" ec="1" el="152" bec="0" bev="0" fileid="10" xmlns:p8="xsi" />
+            </Method>
+            <Method cyclomaticComplexity="1" nPathComplexity="1" sequenceCoverage="100" branchCoverage="100" isConstructor="True" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="3" visitedSequencePoints="3" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>System.Void TimeCrunch.Services.TaskService::.ctor(Microsoft.EntityFrameworkCore.IDbContextFactory`1&lt;TimeCrunch.Data.AppDbContext&gt;)</Name>
+              <FileRef uid="10" />
+              <SequencePoints>
+                <SequencePoint vc="14" uspid="12" ordinal="0" sl="12" sc="1" el="12" ec="2" bec="0" bev="0" fileid="10" />
+                <SequencePoint vc="14" uspid="13" ordinal="1" sl="13" sc="1" el="13" ec="2" bec="0" bev="0" fileid="10" />
+                <SequencePoint vc="14" uspid="14" ordinal="2" sl="14" sc="1" el="14" ec="2" bec="0" bev="0" fileid="10" />
+              </SequencePoints>
+              <BranchPoints />
+              <MethodPoint vc="3" uspid="0" p8:type="SequencePoint" ordinal="1" offset="1" sc="0" sl="12" ec="1" el="14" bec="0" bev="0" fileid="10" xmlns:p8="xsi" />
+            </Method>
+          </Methods>
+        </Class>
+        <Class>
+          <Summary numSequencePoints="1" visitedSequencePoints="1" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" visitedClasses="1" numClasses="1" visitedMethods="1" numMethods="1" />
+          <FullName>TimeCrunch.Models.EnumExtensions</FullName>
+          <Methods>
+            <Method cyclomaticComplexity="1" nPathComplexity="1" sequenceCoverage="100" branchCoverage="100" isConstructor="False" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="1" visitedSequencePoints="1" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>System.String TimeCrunch.Models.EnumExtensions::ToDisplay(System.Enum)</Name>
+              <FileRef uid="11" />
+              <SequencePoints>
+                <SequencePoint vc="4" uspid="9" ordinal="0" sl="9" sc="1" el="9" ec="2" bec="0" bev="0" fileid="11" />
+              </SequencePoints>
+              <BranchPoints />
+              <MethodPoint vc="1" uspid="0" p8:type="SequencePoint" ordinal="0" offset="0" sc="0" sl="9" ec="1" el="9" bec="0" bev="0" fileid="11" xmlns:p8="xsi" />
+            </Method>
+          </Methods>
+        </Class>
+        <Class>
+          <Summary numSequencePoints="8" visitedSequencePoints="8" numBranchPoints="8" visitedBranchPoints="8" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="6" minCyclomaticComplexity="1" visitedClasses="1" numClasses="1" visitedMethods="3" numMethods="3" />
+          <FullName>TimeCrunch.Models.Goal</FullName>
+          <Methods>
+            <Method cyclomaticComplexity="1" nPathComplexity="1" sequenceCoverage="100" branchCoverage="100" isConstructor="False" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="1" visitedSequencePoints="1" numBranchPoints="0" visitedBranchPoints="0" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="1" minCyclomaticComplexity="1" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>System.ValueTuple`2&lt;System.Int32,System.Int32&gt; TimeCrunch.Models.Goal::TaskCompletion()</Name>
+              <FileRef uid="12" />
+              <SequencePoints>
+                <SequencePoint vc="8" uspid="36" ordinal="0" sl="36" sc="1" el="36" ec="2" bec="0" bev="0" fileid="12" />
+              </SequencePoints>
+              <BranchPoints />
+              <MethodPoint vc="1" uspid="0" p8:type="SequencePoint" ordinal="0" offset="0" sc="0" sl="36" ec="1" el="36" bec="0" bev="0" fileid="12" xmlns:p8="xsi" />
+            </Method>
+            <Method cyclomaticComplexity="2" nPathComplexity="2" sequenceCoverage="100" branchCoverage="100" isConstructor="False" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="4" visitedSequencePoints="4" numBranchPoints="2" visitedBranchPoints="2" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="2" minCyclomaticComplexity="2" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>System.Nullable`1&lt;System.Double&gt; TimeCrunch.Models.Goal::TaskCompletionPercent()</Name>
+              <FileRef uid="12" />
+              <SequencePoints>
+                <SequencePoint vc="6" uspid="40" ordinal="0" sl="40" sc="1" el="40" ec="2" bec="0" bev="0" fileid="12" />
+                <SequencePoint vc="6" uspid="41" ordinal="1" sl="41" sc="1" el="41" ec="2" bec="0" bev="0" fileid="12" />
+                <SequencePoint vc="6" uspid="42" ordinal="2" sl="42" sc="1" el="42" ec="2" bec="2" bev="2" fileid="12" />
+                <SequencePoint vc="6" uspid="43" ordinal="3" sl="43" sc="1" el="43" ec="2" bec="0" bev="0" fileid="12" />
+              </SequencePoints>
+              <BranchPoints>
+                <BranchPoint vc="4" uspid="42" ordinal="0" path="0" offset="21" offsetend="23" sl="42" fileid="12" />
+                <BranchPoint vc="2" uspid="42" ordinal="1" path="1" offset="21" offsetend="45" sl="42" fileid="12" />
+              </BranchPoints>
+              <MethodPoint vc="4" uspid="0" p8:type="SequencePoint" ordinal="1" offset="1" sc="0" sl="40" ec="1" el="43" bec="0" bev="0" fileid="12" xmlns:p8="xsi" />
+            </Method>
+            <Method cyclomaticComplexity="6" nPathComplexity="6" sequenceCoverage="100" branchCoverage="100" isConstructor="False" isGetter="False" isSetter="False" isStatic="True">
+              <Summary numSequencePoints="3" visitedSequencePoints="3" numBranchPoints="6" visitedBranchPoints="6" sequenceCoverage="100" branchCoverage="100" maxCyclomaticComplexity="6" minCyclomaticComplexity="6" visitedClasses="0" numClasses="0" visitedMethods="1" numMethods="1" />
+              <MetadataToken />
+              <Name>System.Nullable`1&lt;System.Double&gt; TimeCrunch.Models.Goal::NumericPercent()</Name>
+              <FileRef uid="12" />
+              <SequencePoints>
+                <SequencePoint vc="11" uspid="47" ordinal="0" sl="47" sc="1" el="47" ec="2" bec="6" bev="6" fileid="12" />
+                <SequencePoint vc="11" uspid="48" ordinal="1" sl="48" sc="1" el="48" ec="2" bec="0" bev="0" fileid="12" />
+                <SequencePoint vc="11" uspid="49" ordinal="2" sl="49" sc="1" el="49" ec="2" bec="0" bev="0" fileid="12" />
+              </SequencePoints>
+              <BranchPoints>
+                <BranchPoint vc="7" uspid="47" ordinal="0" path="0" offset="7" offsetend="9" sl="47" fileid="12" />
+                <BranchPoint vc="6" uspid="47" ordinal="2" path="0" offset="23" offsetend="25" sl="47" fileid="12" />
+                <BranchPoint vc="6" uspid="47" ordinal="1" path="1" offset="7" offsetend="43" sl="47" fileid="12" />
+                <BranchPoint vc="6" uspid="47" ordinal="3" path="1" offset="23" offsetend="43" sl="47" fileid="12" />
+                <BranchPoint vc="6" uspid="47" ordinal="4" path="0" offset="41" offsetend="43" sl="47" fileid="12" />
+                <BranchPoint vc="5" uspid="47" ordinal="5" path="1" offset="41" offsetend="54" sl="47" fileid="12" />
+              </BranchPoints>
+              <MethodPoint vc="3" uspid="0" p8:type="SequencePoint" ordinal="2" offset="2" sc="0" sl="47" ec="1" el="49" bec="0" bev="0" fileid="12" xmlns:p8="xsi" />
+            </Method>
+          </Methods>
+        </Class>
+      </Classes>
+    </Module>
+  </Modules>
+</CoverageSession>

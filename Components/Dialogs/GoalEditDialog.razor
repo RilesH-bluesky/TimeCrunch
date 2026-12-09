@@ -1,0 +1,119 @@
+@inject GoalService GoalSvc
+@inject CurrentUserService CurrentUser
+
+@* Create Goal (REQ013) and Edit Goal (REQ014). GoalId == null means create.
+   Quantitative goals also have a target and a current value. *@
+<MudDialog>
+    <DialogContent>
+        <MudStack Spacing="2">
+            @if (!string.IsNullOrEmpty(formError))
+            {
+                <MudAlert Severity="Severity.Error" Dense="true">@formError</MudAlert>
+            }
+
+            <MudTextField @bind-Value="name" Label="Title" Variant="Variant.Outlined" Immediate="true"
+                          Required="true" MaxLength="200"
+                          Error="@(titleError is not null)" ErrorText="@titleError" />
+
+            <MudTextField @bind-Value="description" Label="Description" Variant="Variant.Outlined"
+                          Lines="3" MaxLength="2000" />
+
+            <MudSelect T="GoalType" @bind-Value="type" Label="Goal type" Variant="Variant.Outlined"
+                       ToStringFunc="@(gt => gt.ToDisplay())">
+                @foreach (var goalType in Enum.GetValues<GoalType>())
+                {
+                    <MudSelectItem T="GoalType" Value="@goalType">@goalType.ToDisplay()</MudSelectItem>
+                }
+            </MudSelect>
+
+            @if (type == GoalType.Quantitative)
+            {
+                <MudNumericField T="double" @bind-Value="target" Label="Target (what you are aiming for)"
+                                 Variant="Variant.Outlined" Min="0"
+                                 Error="@(targetError is not null)" ErrorText="@targetError" />
+                <MudNumericField T="double" @bind-Value="current" Label="Current value"
+                                 Variant="Variant.Outlined" Min="0" />
+            }
+
+            @* Native date input, as in the task dialog (keyboard/screen-reader friendly, testable). *@
+            <MudTextField T="DateTime?" @bind-Value="dueDate" Label="Due date (optional)" Variant="Variant.Outlined"
+                          InputType="InputType.Date" Format="yyyy-MM-dd" ShrinkLabel="true" />
+        </MudStack>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Cancel</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SaveAsync">
+            @(GoalId is null ? "Create" : "Save Changes")
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    private IMudDialogInstance MudDialog { get; set; } = default!;
+
+    [Parameter]
+    public int? GoalId { get; set; }
+
+    private string name = string.Empty;
+    private string? description;
+    private GoalType type = GoalType.Qualitative;
+    private double target;
+    private double current;
+    private DateTime? dueDate;
+
+    private string? titleError;
+    private string? targetError;
+    private string? formError;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (GoalId is null) return;
+
+        var ownerId = await CurrentUser.GetUserIdAsync();
+        var goal = ownerId is null ? null : await GoalSvc.GetGoalAsync(ownerId, GoalId.Value);
+
+        if (goal is null)
+        {
+            formError = "This goal no longer exists.";
+            return;
+        }
+
+        // REQ014: the form is pre-populated with the current values.
+        name = goal.Name;
+        description = goal.Description;
+        type = goal.Type;
+        target = goal.TargetValue ?? 0;
+        current = goal.CurrentValue ?? 0;
+        dueDate = goal.DueDate?.ToDateTime(TimeOnly.MinValue);
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private async Task SaveAsync()
+    {
+        titleError = null;
+        targetError = null;
+        formError = null;
+
+        var ownerId = await CurrentUser.GetUserIdAsync();
+        if (ownerId is null) return;
+
+        DateOnly? due = dueDate is { } date ? DateOnly.FromDateTime(date) : null;
+
+        var result = GoalId is null
+            ? await GoalSvc.CreateAsync(ownerId, name, description, type, target, current, due)
+            : await GoalSvc.UpdateAsync(ownerId, GoalId.Value, name, description, type, target, current, due);
+
+        if (result.Succeeded)
+        {
+            MudDialog.Close(DialogResult.Ok(true));
+            return;
+        }
+
+        // Stay on the form with the entered data preserved (REQ013 / REQ014 guards).
+        if (result.Error?.Contains("Title") == true) titleError = result.Error;
+        else if (result.Error?.Contains("Target") == true) targetError = result.Error;
+        else formError = result.Error;
+    }
+}

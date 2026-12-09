@@ -1,0 +1,210 @@
+@page "/profile/edit"
+@attribute [Authorize]
+@inject AuthenticationStateProvider AuthStateProvider
+@inject UserManager<ApplicationUser> UserManager
+@inject IServiceScopeFactory ScopeFactory
+@inject NavigationManager Navigation
+
+<PageTitle>Edit Profile | Time Crunch</PageTitle>
+
+<MudText Typo="Typo.h4" HtmlTag="h1" Class="mb-4">Edit Profile</MudText>
+
+@if (user is null)
+{
+    <MudProgressCircular Indeterminate="true" aria-label="Loading profile" />
+}
+else
+{
+    <MudStack Spacing="4" Style="max-width: 560px;">
+
+        @* REQ003 - Change username *@
+        <MudPaper Class="pa-4">
+            <EditForm Model="usernameModel" OnValidSubmit="SaveUsername">
+                <DataAnnotationsValidator />
+                <MudText Typo="Typo.h6" Class="mb-2">Username</MudText>
+                @* No For= here: with For=, clearing the field after a duplicate made MudBlazor
+                   re-validate it and show "Username is required." instead of the REQ003 message.
+                   Format errors (required, 3-30 characters) come from ValidationMessage on submit. *@
+                <MudTextField @bind-Value="usernameModel.Username"
+                              Label="Username" Variant="Variant.Outlined" Immediate="true"
+                              Error="@(usernameError is not null)" ErrorText="@usernameError" />
+                <ValidationMessage For="@(() => usernameModel.Username)" class="mud-error-text mud-typography-caption" />
+                <div class="mt-3 d-flex gap-2">
+                    <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary">Save Changes</MudButton>
+                    <MudButton Href="profile" Variant="Variant.Text">Cancel</MudButton>
+                </div>
+            </EditForm>
+        </MudPaper>
+
+        @* REQ005 - Change email *@
+        <MudPaper Class="pa-4">
+            <EditForm Model="emailModel" OnValidSubmit="SaveEmail">
+                <DataAnnotationsValidator />
+                <MudText Typo="Typo.h6" Class="mb-2">Email</MudText>
+                <MudTextField @bind-Value="emailModel.Email" For="@(() => emailModel.Email)"
+                              Label="Email" InputType="InputType.Email" Variant="Variant.Outlined" Immediate="true"
+                              Error="@(emailError is not null)" ErrorText="@emailError" />
+                <div class="mt-3 d-flex gap-2">
+                    <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary">Save Changes</MudButton>
+                    <MudButton Href="profile" Variant="Variant.Text">Cancel</MudButton>
+                </div>
+            </EditForm>
+        </MudPaper>
+
+        @* REQ004 - Change password *@
+        <MudPaper Class="pa-4">
+            <EditForm Model="passwordModel" OnValidSubmit="SavePassword">
+                <DataAnnotationsValidator />
+                <MudText Typo="Typo.h6" Class="mb-2">Password</MudText>
+                <MudStack Spacing="2">
+                    <MudTextField @bind-Value="passwordModel.NewPassword" For="@(() => passwordModel.NewPassword)"
+                                  Label="New password" InputType="InputType.Password" Variant="Variant.Outlined" Immediate="true"
+                                  Error="@(passwordError is not null)" ErrorText="@passwordError" />
+                    <MudTextField @bind-Value="passwordModel.ConfirmPassword" For="@(() => passwordModel.ConfirmPassword)"
+                                  Label="Confirm new password" InputType="InputType.Password" Variant="Variant.Outlined" Immediate="true" />
+                </MudStack>
+                <div class="mt-3 d-flex gap-2">
+                    <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary">Save Changes</MudButton>
+                    <MudButton Href="profile" Variant="Variant.Text">Cancel</MudButton>
+                </div>
+            </EditForm>
+        </MudPaper>
+
+    </MudStack>
+}
+
+@code {
+    private ApplicationUser? user;
+
+    private readonly UsernameModel usernameModel = new();
+    private readonly EmailModel emailModel = new();
+    private readonly PasswordModel passwordModel = new();
+
+    private string? usernameError;
+    private string? emailError;
+    private string? passwordError;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var state = await AuthStateProvider.GetAuthenticationStateAsync();
+        var id = UserManager.GetUserId(state.User);
+        user = id is null
+            ? null
+            : await UserManager.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Id == id);
+
+        if (user is not null)
+        {
+            usernameModel.Username = user.UserName ?? string.Empty;
+            emailModel.Email = user.Email ?? string.Empty;
+        }
+    }
+
+    // Each save runs in its own DI scope, which gives it a brand-new database context.
+    // Identity's validators load the user's own row (to check for duplicates), so reusing the
+    // circuit-wide context would clash with the entity being saved, and a rejected change
+    // (e.g. a duplicate username) would linger on a tracked entity. A fresh scope avoids both.
+    private async Task<IdentityResult?> UpdateUserAsync(
+        Func<UserManager<ApplicationUser>, ApplicationUser, Task<IdentityResult>> update)
+    {
+        var state = await AuthStateProvider.GetAuthenticationStateAsync();
+
+        using var scope = ScopeFactory.CreateScope();
+        var scopedUserManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+
+        var current = await scopedUserManager.GetUserAsync(state.User);
+        if (current is null)
+        {
+            Navigation.NavigateTo("/login", forceLoad: true);
+            return null;
+        }
+
+        return await update(scopedUserManager, current);
+    }
+
+    private async Task SaveUsername()
+    {
+        usernameError = null;
+        var result = await UpdateUserAsync((um, u) => um.SetUserNameAsync(u, usernameModel.Username));
+        if (result is null) return;
+
+        if (!result.Succeeded)
+        {
+            usernameError = result.Errors.Any(e => e.Code == "DuplicateUserName")
+                ? "This username already exists."
+                : string.Join(" ", result.Errors.Select(e => e.Description));
+            usernameModel.Username = string.Empty; // REQ003: clear the field on a duplicate
+            return;
+        }
+
+        FinishUpdate("username");
+    }
+
+    private async Task SaveEmail()
+    {
+        emailError = null;
+        var result = await UpdateUserAsync((um, u) => um.SetEmailAsync(u, emailModel.Email));
+        if (result is null) return;
+
+        if (!result.Succeeded)
+        {
+            emailError = string.Join(" ", result.Errors.Select(e => e.Description));
+            return;
+        }
+
+        FinishUpdate("email");
+    }
+
+    private async Task SavePassword()
+    {
+        passwordError = null;
+
+        // The requirements do not ask for the current password, so a reset token is generated
+        // for the signed-in user and used immediately. Identity still enforces the password rules.
+        var result = await UpdateUserAsync(async (um, u) =>
+        {
+            var token = await um.GeneratePasswordResetTokenAsync(u);
+            return await um.ResetPasswordAsync(u, token, passwordModel.NewPassword);
+        });
+        if (result is null) return;
+
+        if (!result.Succeeded)
+        {
+            passwordError = string.Join(" ", result.Errors.Select(e => e.Description));
+            return;
+        }
+
+        FinishUpdate("password");
+    }
+
+    // Identity changes the security stamp on these updates, so reissue the sign-in cookie
+    // (done by an endpoint, since a component cannot set cookies) and land on the Profile screen.
+    private void FinishUpdate(string what)
+    {
+        var returnUrl = Uri.EscapeDataString($"/profile?updated={what}");
+        Navigation.NavigateTo($"/account/refresh?returnUrl={returnUrl}", forceLoad: true);
+    }
+
+    private sealed class UsernameModel
+    {
+        [Required(ErrorMessage = "Username is required.")]
+        [StringLength(30, MinimumLength = 3, ErrorMessage = "Username must be 3-30 characters.")]
+        public string Username { get; set; } = string.Empty;
+    }
+
+    private sealed class EmailModel
+    {
+        [Required(ErrorMessage = "Email is required.")]
+        [EmailAddress(ErrorMessage = "Please enter a valid email address.")]
+        public string Email { get; set; } = string.Empty;
+    }
+
+    private sealed class PasswordModel
+    {
+        [Required(ErrorMessage = "New password is required.")]
+        public string NewPassword { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Please confirm your new password.")]
+        [Compare(nameof(NewPassword), ErrorMessage = "Passwords do not match.")]
+        public string ConfirmPassword { get; set; } = string.Empty;
+    }
+}

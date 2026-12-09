@@ -1,0 +1,196 @@
+@page "/goals/{Id:int}"
+@attribute [Authorize]
+@using TimeCrunch.Components.Dialogs
+@inject GoalService GoalSvc
+@inject CurrentUserService CurrentUser
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+
+<PageTitle>@(goal?.Name ?? "Goal") | Time Crunch</PageTitle>
+
+<MudButton Href="goals" Variant="Variant.Text" StartIcon="@Icons.Material.Filled.ArrowBack" Class="mb-2">
+    Back to goals
+</MudButton>
+
+@if (loading)
+{
+    <MudProgressLinear Indeterminate="true" aria-label="Loading goal" />
+}
+else if (goal is null)
+{
+    <MudAlert Severity="Severity.Warning">This goal no longer exists.</MudAlert>
+}
+else
+{
+    <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-2">
+        <MudText Typo="Typo.h4" HtmlTag="h1">@goal.Name</MudText>
+        <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Edit"
+                   OnClick="EditGoalAsync">Edit Goal</MudButton>
+    </MudStack>
+
+    <MudStack Row="true" Spacing="2" AlignItems="AlignItems.Center" Class="flex-wrap mb-3">
+        <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined">@goal.Type.ToDisplay()</MudChip>
+
+        <select class="tc-select" style="@StatusStyle(goal.Status)"
+                aria-label="Goal status" @onchange="ChangeStatusAsync">
+            @foreach (var s in Enum.GetValues<GoalStatus>())
+            {
+                <option value="@s" selected="@(goal.Status == s)">@s.ToDisplay()</option>
+            }
+        </select>
+
+        @if (goal.DueDate is { } due)
+        {
+            <MudText Typo="Typo.body2">Due @due.ToString("MMM d, yyyy")</MudText>
+        }
+    </MudStack>
+
+    @if (!string.IsNullOrWhiteSpace(goal.Description))
+    {
+        <MudText Class="mb-3">@goal.Description</MudText>
+    }
+
+    <MudPaper Class="pa-4 mb-4" Elevation="1" Style="max-width: 640px;">
+        <GoalProgressBars Goal="goal" />
+
+        @if (goal.Type == GoalType.Quantitative)
+        {
+            <MudStack Row="true" Spacing="2" AlignItems="AlignItems.End" Class="mt-3">
+                <MudNumericField T="double" @bind-Value="progressValue" Label="Current value" Min="0"
+                                 Variant="Variant.Outlined" Style="max-width: 220px;" />
+                <MudButton Variant="Variant.Outlined" OnClick="SaveProgressAsync">Update progress</MudButton>
+            </MudStack>
+        }
+    </MudPaper>
+
+    <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-2">
+        <MudText Typo="Typo.h5" HtmlTag="h2">Associated tasks</MudText>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add"
+                   OnClick="AttachTasksAsync">Attach Task</MudButton>
+    </MudStack>
+
+    @if (goal.Tasks.Count == 0)
+    {
+        <MudPaper Class="pa-6 text-center" Elevation="1">
+            <MudText>No tasks are attached yet. Select Attach Task to link some.</MudText>
+        </MudPaper>
+    }
+    else
+    {
+        <MudTable Items="attachedTasks" T="TaskItem" Hover="true" Breakpoint="Breakpoint.Sm" Elevation="1">
+            <HeaderContent>
+                <MudTh>Title</MudTh>
+                <MudTh>Due</MudTh>
+                <MudTh>Status</MudTh>
+                <MudTh>Actions</MudTh>
+            </HeaderContent>
+            <RowTemplate Context="task">
+                <MudTd DataLabel="Title">
+                    <MudText Typo="Typo.subtitle2"
+                             Style="@(task.Status == TaskItemStatus.Completed ? "text-decoration: line-through; opacity: 0.7;" : null)">@task.Name</MudText>
+                </MudTd>
+                <MudTd DataLabel="Due">@task.DueDate.ToString("MMM d, yyyy")</MudTd>
+                <MudTd DataLabel="Status">@task.Status.ToDisplay()</MudTd>
+                <MudTd DataLabel="Actions">
+                    <MudIconButton Icon="@Icons.Material.Filled.LinkOff" Size="Size.Small"
+                                   aria-label="@($"Remove {task.Name} from this goal")"
+                                   OnClick="@(() => DetachTaskAsync(task))" />
+                </MudTd>
+            </RowTemplate>
+        </MudTable>
+    }
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private string? ownerId;
+    private bool loading = true;
+    private Goal? goal;
+    private List<TaskItem> attachedTasks = new();
+    private double progressValue;
+
+    protected override async Task OnParametersSetAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        ownerId ??= await CurrentUser.GetUserIdAsync();
+        if (ownerId is null) return;
+
+        goal = await GoalSvc.GetGoalAsync(ownerId, Id);
+        attachedTasks = goal is null ? new() : TaskPrioritizer.RankWithCompletedLast(goal.Tasks);
+        progressValue = goal?.CurrentValue ?? 0;
+        loading = false;
+    }
+
+    private async Task EditGoalAsync()
+    {
+        var parameters = new DialogParameters<GoalEditDialog> { { d => d.GoalId, Id } };
+        var options = new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true };
+
+        var dialog = await DialogService.ShowAsync<GoalEditDialog>("Edit Goal", parameters, options);
+        var result = await dialog.Result;
+
+        if (result is { Canceled: false })
+        {
+            Snackbar.Add("Goal updated", Severity.Success);
+        }
+        await LoadAsync();
+    }
+
+    private async Task AttachTasksAsync()
+    {
+        var parameters = new DialogParameters<AttachTasksDialog> { { d => d.GoalId, Id } };
+        var options = new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true };
+
+        var dialog = await DialogService.ShowAsync<AttachTasksDialog>("Attach tasks", parameters, options);
+        var result = await dialog.Result;
+
+        if (result is { Canceled: false })
+        {
+            Snackbar.Add("Tasks attached", Severity.Success);
+        }
+        await LoadAsync();
+    }
+
+    private async Task DetachTaskAsync(TaskItem task)
+    {
+        if (ownerId is null) return;
+
+        var result = await GoalSvc.DetachTaskAsync(ownerId, Id, task.Id);
+        Notify(result, "Task removed from this goal");
+        await LoadAsync();
+    }
+
+    private async Task ChangeStatusAsync(ChangeEventArgs e)
+    {
+        if (ownerId is null || goal is null || !Enum.TryParse<GoalStatus>(e.Value?.ToString(), out var status)) return;
+        if (goal.Status == status) return;
+
+        var result = await GoalSvc.SetStatusAsync(ownerId, Id, status);
+        Notify(result, $"Status changed to {status.ToDisplay()}");
+        await LoadAsync();
+    }
+
+    private async Task SaveProgressAsync()
+    {
+        if (ownerId is null) return;
+
+        var result = await GoalSvc.UpdateProgressAsync(ownerId, Id, progressValue);
+        Notify(result, "Progress updated");
+        await LoadAsync();
+    }
+
+    private void Notify(ServiceResult result, string successMessage) =>
+        Snackbar.Add(result.Succeeded ? successMessage : result.Error ?? "Something went wrong.",
+                     result.Succeeded ? Severity.Success : Severity.Error);
+
+    private static string? StatusStyle(GoalStatus status) => status switch
+    {
+        GoalStatus.InProgress => "border-color: var(--mud-palette-info);",
+        GoalStatus.Achieved => "border-color: var(--mud-palette-success);",
+        GoalStatus.OnHold => "border-color: var(--mud-palette-warning);",
+        _ => null
+    };
+}

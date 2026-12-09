@@ -1,0 +1,83 @@
+@page "/journal"
+@attribute [Authorize]
+@inject JournalService JournalSvc
+@inject CurrentUserService CurrentUser
+
+@* REQ017 / REQ018 - the Journal Dashboard: recent entries, newest first. *@
+<PageTitle>Journal | Time Crunch</PageTitle>
+
+<MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-2">
+    <MudText Typo="Typo.h4" HtmlTag="h1">Journal</MudText>
+    <MudButton Href="journal/new" Variant="Variant.Filled" Color="Color.Primary"
+               StartIcon="@Icons.Material.Filled.Add">New Journal Entry</MudButton>
+</MudStack>
+
+<MudText Typo="Typo.body2" Class="mb-4">
+    Reflect on your progress, challenges and daily activities. Your entries are private to you.
+</MudText>
+
+@if (Error == "notfound")
+{
+    @* REQ018 2.2 - the selected entry could not be loaded; the list below is refreshed. *@
+    <MudAlert Severity="Severity.Error" Class="mb-4">Journal entry could not be retrieved.</MudAlert>
+}
+@if (Saved == "1")
+{
+    <MudAlert Severity="Severity.Success" Class="mb-4">Journal entry saved.</MudAlert>
+}
+
+@if (loading)
+{
+    <MudProgressLinear Indeterminate="true" aria-label="Loading journal entries" />
+}
+else if (entries.Count == 0)
+{
+    <MudPaper Class="pa-6 text-center" Elevation="1">
+        <MudText>You have no journal entries yet. Select New Journal Entry to write your first one.</MudText>
+    </MudPaper>
+}
+else
+{
+    <MudText Typo="Typo.h5" HtmlTag="h2" Class="mb-2">Recent entries</MudText>
+    <MudStack Spacing="2">
+        @foreach (var entry in entries)
+        {
+            <MudPaper Class="pa-3" Elevation="1">
+                <MudLink Href="@($"journal/{entry.Id}")" Typo="Typo.subtitle1">@entry.Title</MudLink>
+                <MudText Typo="Typo.caption" Class="d-block">@entry.CreatedUtc.ToLocalTime().ToString("MMM d, yyyy h:mm tt")</MudText>
+                @if (!string.IsNullOrWhiteSpace(entry.Content))
+                {
+                    <MudText Typo="Typo.body2" Class="mt-1">@Preview(entry.Content)</MudText>
+                }
+            </MudPaper>
+        }
+    </MudStack>
+}
+
+@code {
+    private bool loading = true;
+    private List<JournalEntry> entries = new();
+
+    [SupplyParameterFromQuery(Name = "error")]
+    private string? Error { get; set; }
+
+    [SupplyParameterFromQuery(Name = "saved")]
+    private string? Saved { get; set; }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var ownerId = await CurrentUser.GetUserIdAsync();
+        if (ownerId is not null)
+        {
+            entries = await JournalSvc.GetEntriesAsync(ownerId);
+        }
+        loading = false;
+    }
+
+    // The first 160 characters of the entry, on one line.
+    private static string Preview(string content)
+    {
+        var oneLine = content.ReplaceLineEndings(" ");
+        return oneLine.Length <= 160 ? oneLine : oneLine[..160].TrimEnd() + "...";
+    }
+}

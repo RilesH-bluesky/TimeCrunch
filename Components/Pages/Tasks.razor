@@ -1,0 +1,283 @@
+@page "/tasks"
+@attribute [Authorize]
+@using TimeCrunch.Components.Dialogs
+@inject TaskService TaskSvc
+@inject TagService TagSvc
+@inject CurrentUserService CurrentUser
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+
+<PageTitle>Tasks | Time Crunch</PageTitle>
+
+<MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-2">
+    <MudText Typo="Typo.h4" HtmlTag="h1">Tasks</MudText>
+    <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add"
+               OnClick="CreateTaskAsync">Create Task</MudButton>
+</MudStack>
+
+<MudText Typo="Typo.body2" Class="mb-4">
+    Open tasks are ranked by due date, then priority, then difficulty (harder first). Completed tasks are listed last.
+</MudText>
+
+<MudStack Row="true" Spacing="3" Class="mb-4">
+    <MudSelect T="int" Label="Status" Variant="Variant.Outlined" Dense="true" Style="max-width: 200px;"
+               Value="statusFilter" ValueChanged="OnStatusFilterChanged"
+               ToStringFunc="@(v => v < 0 ? "All" : ((TaskItemStatus)v).ToDisplay())">
+        <MudSelectItem T="int" Value="-1">All</MudSelectItem>
+        @foreach (var s in Enum.GetValues<TaskItemStatus>())
+        {
+            <MudSelectItem T="int" Value="@((int)s)">@s.ToDisplay()</MudSelectItem>
+        }
+    </MudSelect>
+
+    <MudSelect T="int" Label="Tag" Variant="Variant.Outlined" Dense="true" Style="max-width: 200px;"
+               Value="tagFilter" ValueChanged="OnTagFilterChanged"
+               ToStringFunc="@(v => allTags.FirstOrDefault(t => t.Id == v)?.Name ?? "All")">
+        <MudSelectItem T="int" Value="0">All</MudSelectItem>
+        @foreach (var tag in allTags)
+        {
+            <MudSelectItem T="int" Value="@tag.Id">@tag.Name</MudSelectItem>
+        }
+    </MudSelect>
+</MudStack>
+
+@if (loading)
+{
+    <MudProgressLinear Indeterminate="true" aria-label="Loading tasks" />
+}
+else if (tasks.Count == 0)
+{
+    <MudPaper Class="pa-6 text-center" Elevation="1">
+        <MudText>
+            @(statusFilter >= 0 || tagFilter > 0
+                ? "No tasks match the current filters."
+                : "You have no tasks yet. Select Create Task to add your first one.")
+        </MudText>
+    </MudPaper>
+}
+else
+{
+    <MudTable Items="tasks" T="TaskItem" Hover="true" Breakpoint="Breakpoint.Sm" Elevation="1">
+        <HeaderContent>
+            <MudTh>Title</MudTh>
+            <MudTh>Due</MudTh>
+            <MudTh>Priority</MudTh>
+            <MudTh>Difficulty</MudTh>
+            <MudTh>Status</MudTh>
+            <MudTh>Tags</MudTh>
+            <MudTh>Actions</MudTh>
+        </HeaderContent>
+        <RowTemplate Context="task">
+            <MudTd DataLabel="Title">
+                <MudText Typo="Typo.subtitle2"
+                         Style="@(task.Status == TaskItemStatus.Completed ? "text-decoration: line-through; opacity: 0.7;" : null)">@task.Name</MudText>
+                @if (!string.IsNullOrWhiteSpace(task.Description))
+                {
+                    <MudText Typo="Typo.caption">@task.Description</MudText>
+                }
+            </MudTd>
+
+            <MudTd DataLabel="Due">
+                @{
+                    var overdue = task.Status != TaskItemStatus.Completed && task.DueDate < DateOnly.FromDateTime(DateTime.Today);
+                }
+                <MudText Typo="Typo.body2" Color="@(overdue ? Color.Error : Color.Default)">
+                    @task.DueDate.ToString("MMM d, yyyy")@(overdue ? " (overdue)" : "")
+                </MudText>
+            </MudTd>
+
+            @* REQ009 - priority. Native <select> controls are used for the three quick-edit
+               columns: they always work, and screen readers handle them well. *@
+            <MudTd DataLabel="Priority">
+                <select class="tc-select" style="@PriorityStyle(task.Priority)"
+                        aria-label="@($"Priority for {task.Name}")"
+                        @onchange="@(e => ChangePriorityAsync(task, e))">
+                    <option value="" selected="@(task.Priority is null)">None</option>
+                    @foreach (var p in Enum.GetValues<TaskPriority>())
+                    {
+                        <option value="@p" selected="@(task.Priority == p)">@p.ToDisplay()</option>
+                    }
+                </select>
+            </MudTd>
+
+            <MudTd DataLabel="Difficulty">
+                <select class="tc-select"
+                        aria-label="@($"Difficulty for {task.Name}")"
+                        @onchange="@(e => ChangeDifficultyAsync(task, e))">
+                    <option value="" selected="@(task.Difficulty is null)">None</option>
+                    @foreach (var d in Enum.GetValues<TaskDifficulty>())
+                    {
+                        <option value="@d" selected="@(task.Difficulty == d)">@d.ToDisplay()</option>
+                    }
+                </select>
+            </MudTd>
+
+            @* REQ008 - status *@
+            <MudTd DataLabel="Status">
+                <select class="tc-select" style="@StatusStyle(task.Status)"
+                        aria-label="@($"Status for {task.Name}")"
+                        @onchange="@(e => ChangeStatusAsync(task, e))">
+                    @foreach (var s in Enum.GetValues<TaskItemStatus>())
+                    {
+                        <option value="@s" selected="@(task.Status == s)">@s.ToDisplay()</option>
+                    }
+                </select>
+            </MudTd>
+
+            <MudTd DataLabel="Tags">
+                @foreach (var tag in task.Tags.OrderBy(t => t.Name))
+                {
+                    <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined">@tag.Name</MudChip>
+                }
+                <MudIconButton Icon="@Icons.Material.Filled.Add" Size="Size.Small"
+                               aria-label="@($"Add or change tags for {task.Name}")"
+                               OnClick="@(() => OpenTagsAsync(task))" />
+            </MudTd>
+
+            <MudTd DataLabel="Actions">
+                <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="Size.Small"
+                               aria-label="@($"Edit {task.Name}")"
+                               OnClick="@(() => EditTaskAsync(task))" />
+                <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error"
+                               aria-label="@($"Delete {task.Name}")"
+                               OnClick="@(() => DeleteTaskAsync(task))" />
+            </MudTd>
+        </RowTemplate>
+    </MudTable>
+}
+
+@code {
+    private string? ownerId;
+    private bool loading = true;
+    private List<TaskItem> tasks = new();
+    private List<Tag> allTags = new();
+
+    private int statusFilter = -1; // -1 = all, otherwise a TaskItemStatus value
+    private int tagFilter;         // 0 = all, otherwise a Tag Id
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        ownerId ??= await CurrentUser.GetUserIdAsync();
+        if (ownerId is null) return;
+
+        allTags = await TagSvc.GetTagsAsync(ownerId);
+        tasks = await TaskSvc.GetTasksAsync(
+            ownerId,
+            statusFilter >= 0 ? (TaskItemStatus)statusFilter : null,
+            tagFilter > 0 ? tagFilter : null);
+        loading = false;
+    }
+
+    private async Task OnStatusFilterChanged(int value)
+    {
+        statusFilter = value;
+        await LoadAsync();
+    }
+
+    private async Task OnTagFilterChanged(int value)
+    {
+        tagFilter = value;
+        await LoadAsync();
+    }
+
+    private Task CreateTaskAsync() => ShowTaskDialogAsync(null, "Create Task");
+
+    private Task EditTaskAsync(TaskItem task) => ShowTaskDialogAsync(task.Id, "Edit Task");
+
+    private async Task ShowTaskDialogAsync(int? taskId, string title)
+    {
+        var parameters = new DialogParameters<TaskEditDialog> { { d => d.TaskId, taskId } };
+        var options = new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true };
+
+        var dialog = await DialogService.ShowAsync<TaskEditDialog>(title, parameters, options);
+        var result = await dialog.Result;
+
+        if (result is { Canceled: false })
+        {
+            Snackbar.Add(taskId is null ? "Task created" : "Task updated", Severity.Success);
+        }
+        await LoadAsync();
+    }
+
+    private async Task OpenTagsAsync(TaskItem task)
+    {
+        var parameters = new DialogParameters<TagPickerDialog> { { d => d.TaskId, task.Id } };
+        var options = new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true };
+
+        var dialog = await DialogService.ShowAsync<TagPickerDialog>($"Tags for {task.Name}", parameters, options);
+        await dialog.Result;
+
+        // Tags save immediately inside the dialog, so always refresh however it was closed.
+        await LoadAsync();
+    }
+
+    private async Task ChangeStatusAsync(TaskItem task, ChangeEventArgs e)
+    {
+        if (ownerId is null || !Enum.TryParse<TaskItemStatus>(e.Value?.ToString(), out var status)) return;
+        if (task.Status == status) return;
+
+        var result = await TaskSvc.SetStatusAsync(ownerId, task.Id, status);
+        Notify(result, $"Status changed to {status.ToDisplay()}");
+        await LoadAsync();
+    }
+
+    private async Task ChangePriorityAsync(TaskItem task, ChangeEventArgs e)
+    {
+        if (ownerId is null) return;
+        TaskPriority? priority = Enum.TryParse<TaskPriority>(e.Value?.ToString(), out var p) ? p : null;
+        if (task.Priority == priority) return;
+
+        var result = await TaskSvc.SetPriorityAsync(ownerId, task.Id, priority);
+        Notify(result, priority is null ? "Priority cleared" : $"Priority changed to {priority.Value.ToDisplay()}");
+        await LoadAsync();
+    }
+
+    private async Task ChangeDifficultyAsync(TaskItem task, ChangeEventArgs e)
+    {
+        if (ownerId is null) return;
+        TaskDifficulty? difficulty = Enum.TryParse<TaskDifficulty>(e.Value?.ToString(), out var d) ? d : null;
+        if (task.Difficulty == difficulty) return;
+
+        var result = await TaskSvc.SetDifficultyAsync(ownerId, task.Id, difficulty);
+        Notify(result, difficulty is null ? "Difficulty cleared" : $"Difficulty changed to {difficulty.Value.ToDisplay()}");
+        await LoadAsync();
+    }
+
+    private async Task DeleteTaskAsync(TaskItem task)
+    {
+        if (ownerId is null) return;
+
+        // REQ012 - confirm before anything is removed.
+        var confirmed = await DialogService.ShowMessageBoxAsync(
+            "Delete task",
+            $"Are you sure you want to delete this task? \"{task.Name}\" will be permanently removed.",
+            yesText: "Delete",
+            cancelText: "Cancel");
+        if (confirmed != true) return;
+
+        var result = await TaskSvc.DeleteAsync(ownerId, task.Id);
+        Notify(result, "Task deleted");
+        await LoadAsync();
+    }
+
+    private void Notify(ServiceResult result, string successMessage) =>
+        Snackbar.Add(result.Succeeded ? successMessage : result.Error ?? "Something went wrong.",
+                     result.Succeeded ? Severity.Success : Severity.Error);
+
+    // A coloured outline on the select hints at its value; the text always says it too.
+    private static string? StatusStyle(TaskItemStatus status) => status switch
+    {
+        TaskItemStatus.InProgress => "border-color: var(--mud-palette-info);",
+        TaskItemStatus.Completed => "border-color: var(--mud-palette-success);",
+        _ => null
+    };
+
+    private static string? PriorityStyle(TaskPriority? priority) => priority switch
+    {
+        TaskPriority.High => "border-color: var(--mud-palette-error);",
+        TaskPriority.Medium => "border-color: var(--mud-palette-warning);",
+        _ => null
+    };
+}

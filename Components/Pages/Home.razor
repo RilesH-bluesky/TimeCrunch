@@ -1,0 +1,78 @@
+﻿@page "/"
+@attribute [Authorize]
+@inject TaskService TaskSvc
+@inject CurrentUserService CurrentUser
+
+<PageTitle>Overview | Time Crunch</PageTitle>
+
+<AuthorizeView>
+    <MudText Typo="Typo.h4" HtmlTag="h1" Class="mb-4">Welcome, @context.User.Identity?.Name</MudText>
+</AuthorizeView>
+
+<MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-1">
+    <MudText Typo="Typo.h5" HtmlTag="h2">Your top 5 tasks</MudText>
+    <MudButton Href="tasks" Variant="Variant.Text">View all tasks</MudButton>
+</MudStack>
+<MudText Typo="Typo.body2" Class="mb-3">Ranked by due date, then priority, then difficulty (harder first).</MudText>
+
+@if (loading)
+{
+    <MudProgressLinear Indeterminate="true" aria-label="Loading your top tasks" />
+}
+else if (topTasks.Count == 0)
+{
+    <MudPaper Class="pa-6 text-center" Elevation="1">
+        <MudText Class="mb-3">You have no open tasks. Add one to see it here.</MudText>
+        <MudButton Href="tasks" Variant="Variant.Filled" Color="Color.Primary">Go to Tasks</MudButton>
+    </MudPaper>
+}
+else
+{
+    <MudStack Spacing="2">
+        @for (var i = 0; i < topTasks.Count; i++)
+        {
+            var task = topTasks[i];
+            var overdue = task.DueDate < DateOnly.FromDateTime(DateTime.Today);
+
+            <MudPaper Class="pa-3" Elevation="1">
+                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
+                    <MudAvatar Color="Color.Primary" Size="Size.Small">@(i + 1)</MudAvatar>
+
+                    <div style="flex: 1; min-width: 0;">
+                        <MudText Typo="Typo.subtitle1">@task.Name</MudText>
+                        <MudText Typo="Typo.body2" Color="@(overdue ? Color.Error : Color.Default)">
+                            Due @task.DueDate.ToString("MMM d, yyyy")@(overdue ? " (overdue)" : "")
+                        </MudText>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 justify-content-end">
+                        <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined">@task.Status.ToDisplay()</MudChip>
+                        @if (task.Priority is { } priority)
+                        {
+                            <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined">Priority: @priority.ToDisplay()</MudChip>
+                        }
+                        @if (task.Difficulty is { } difficulty)
+                        {
+                            <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined">Difficulty: @difficulty.ToDisplay()</MudChip>
+                        }
+                    </div>
+                </MudStack>
+            </MudPaper>
+        }
+    </MudStack>
+}
+
+@code {
+    private bool loading = true;
+    private List<TaskItem> topTasks = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var ownerId = await CurrentUser.GetUserIdAsync();
+        if (ownerId is not null)
+        {
+            topTasks = await TaskSvc.GetTopTasksAsync(ownerId, 5);
+        }
+        loading = false;
+    }
+}
