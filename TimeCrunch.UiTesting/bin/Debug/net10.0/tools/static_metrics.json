@@ -1,0 +1,119 @@
+{
+  "NOTE": "Static estimate. Not code coverage. Record real coverage from run-tests.sh.",
+  "source_loc": {
+    "Models": 149,
+    "Services": 395,
+    "Data": 69
+  },
+  "source_files": {
+    "Models": 8,
+    "Services": 7,
+    "Data": 2
+  },
+  "razor_loc": 1638,
+  "test_loc": 780,
+  "test_cases_total": 72,
+  "test_cases_by_kind": {
+    "Integration": 36,
+    "Unit": 36
+  },
+  "per_file": {
+    "Integration/AGoalService.cs": {
+      "tests": 12,
+      "loc": 132
+    },
+    "Integration/ATagService.cs": {
+      "tests": 10,
+      "loc": 95
+    },
+    "Integration/ATaskService.cs": {
+      "tests": 11,
+      "loc": 129
+    },
+    "Integration/AnAppDbContext.cs": {
+      "tests": 3,
+      "loc": 58
+    },
+    "Unit/ACurrentUserService.cs": {
+      "tests": 3,
+      "loc": 37
+    },
+    "Unit/AGoal.cs": {
+      "tests": 9,
+      "loc": 69
+    },
+    "Unit/AGoalService.cs": {
+      "tests": 5,
+      "loc": 46
+    },
+    "Unit/AServiceResult.cs": {
+      "tests": 2,
+      "loc": 19
+    },
+    "Unit/ATagService.cs": {
+      "tests": 2,
+      "loc": 19
+    },
+    "Unit/ATaskPrioritizer.cs": {
+      "tests": 7,
+      "loc": 80
+    },
+    "Unit/ATaskService.cs": {
+      "tests": 4,
+      "loc": 38
+    },
+    "Unit/AnEnumDisplay.cs": {
+      "tests": 4,
+      "loc": 14
+    }
+  },
+  "public_method_reach": {
+    "Models/EnumExtensions.cs": {
+      "public_methods": 1,
+      "named_in_tests": 1,
+      "unreferenced": []
+    },
+    "Models/Goal.cs": {
+      "public_methods": 3,
+      "named_in_tests": 3,
+      "unreferenced": []
+    },
+    "Services/CurrentUserService.cs": {
+      "public_methods": 1,
+      "named_in_tests": 1,
+      "unreferenced": []
+    },
+    "Services/GoalService.cs": {
+      "public_methods": 9,
+      "named_in_tests": 9,
+      "unreferenced": []
+    },
+    "Services/IdentityConfiguration.cs": {
+      "public_methods": 1,
+      "named_in_tests": 0,
+      "unreferenced": [
+        "AddTimeCrunchIdentity"
+      ]
+    },
+    "Services/ServiceResult.cs": {
+      "public_methods": 2,
+      "named_in_tests": 2,
+      "unreferenced": []
+    },
+    "Services/TagService.cs": {
+      "public_methods": 3,
+      "named_in_tests": 3,
+      "unreferenced": []
+    },
+    "Services/TaskPrioritizer.cs": {
+      "public_methods": 2,
+      "named_in_tests": 2,
+      "unreferenced": []
+    },
+    "Services/TaskService.cs": {
+      "public_methods": 9,
+      "named_in_tests": 9,
+      "unreferenced": []
+    }
+  }
+}
